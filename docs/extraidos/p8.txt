@@ -1,0 +1,160 @@
+8. Pr´ acticas de instalaci´ on de servicios
+Entrega:Se deber´ a mostrar el funcionamiento de las pr´ acticas tal como se indica
+en los v´ ıdeos de ejemplo.
+Realiza las siguientes pr´ acticas en el esquema de red (pasarela, servidor y al
+menos el cliente1). Lo m´ as c´ omodo es conectarse a la pasarela mediantessho
+sftpal puerto 4444 dellocalhosty luego por IP o nombre al servidor y cliente1.
+8.1. Servicio de NFS (4 puntos)
+1. En el servidor instala los paquetesnfs-kernel-serverynfs-common.
+2. Monta el directoriohomedel servidor en/srv/nfs4/homesin modificar
+ni borrar la l´ ınea existente. Comprueba que el contenido de este directorio
+es el mismo que el dehome(est´ a dos veces montado). Modifica el fichero
+/etc/fstabpara que este montado sea permanente.
+3. Edita el fichero/etc/exportspara exportar este filesystem en modo lec-
+tura/escritura a la red del cliente1 usando NFSv4. Para ello a˜ nade las dos
+l´ ıneas de los directorios exportados (la que indica el directorio donde cuel-
+gan los dem´ as y la espec´ ıfica dehome). Adapta la direcci´ on de red al dibujo
+de nuestra red e incluye todas las opciones, incluyendono root squashque
+ser´ a necesaria en la pr´ actica de LDAP para crear autom´ aticamente los di-
+rectorioshomede los usuarios. Activa los cambios y reinicia el servicio.
+4. Usashowmountpara ver qu´ e es lo que est´ a exportado.
+5. En el cliente instala el paquetenfs-commonsi todav´ ıa no est´ a instalado.
+6. Cuando montemos el/homedel servidor en el cliente, perdemos el acce-
+so a los directorioshomede los usuarios definidos en cliente1, que ser´ an
+sustituidos por los servidor.
+7. Monta el directorio exportado por el servidor en el/homedel cliente. Esto
+es, usa/homecomo punto de montado, no/mnt/home. El servidor puede
+escribirse mediante nombre o IP (mira el dibujo de nuestra red para ver
+cu´ al es).
+8. Comprueba que el directorio de un usuario en cliente1 (con el mismo UID en
+cliente y servidor) se encuentra ahora en el disco del servidor. Por ejemplo,
+entra en cliente1 como este usuario y crea un fichero en su directorio home;
+comprueba a continuaci´ on que ese fichero aparece en el servidor.
+9. Modifica el ficherofstabdel cliente para hacer este montado permanen-
+te. Importante: la linea antigua de la partici´ on/homedebe comentarse.
+Finalmente, reinicia el cliente.
+1
+10.Entrega: Mostrar el contenido delhomedecliente1y deservidor, la crea-
+ci´ on de un fichero nuevo en una de las m´ aquinas y comprobaci´ on de que
+el fichero est´ a tambi´ en en la otra m´ aquina. Ejecuta tambi´ en el comando
+dnsdomainname.
+8.2. Servicio de samba (1 punto)
+1. En el servidor instala los paquetessamba,samba-commonysamba-client,
+y en uno de los clientessamba-client.
+2. Comprueba los recursos disponibles consmbclient -L //servidortanto
+en el servidor como en el cliente.
+3. A˜ nade al fichero de configuraci´ on de samba del servidor:
+[publico]
+comment = Cosas publicas
+path = /tmp
+public = yes
+writable = no
+y reinicia el serviciosmbd.
+4. Pon una clave a uno de los usuarios del servidor consmbpasswd -a usuario
+5. Accede desde el cliente a los recursos del servidor:
+smbclient -Uusuario//servidor/usuario
+smbclient -Uusuario//servidor/publico
+6.Entrega: Mostrar al usuario accediendo a los recursos samba.
+8.3. Servicio de LDAP (5 puntos)
+NOTA: Hay un v´ ıdeo disponible en la USC virtual mostrando todos los pasos.
+Adem´ as, al ser la ´ ultima pr´ actica del curso, el alumno deber´ a ser capaz de resolver
+por su cuenta los problemas que le surjan.
+8.3.1. Instalaci´ on del servidor LDAP (2 puntos)
+1. Instala en el servidor los paquetesslapdyldap-utils
+2. Con el comandoslapcatcomprueba los atributos de LDAP:
+cn=admin,dc=nombre,dc=apellido1,dc=apellido2
+Estos atributos ser´ an los que habr´ a que utilizar para configurar LDAP.
+2
+3. Descarga de la USC virtual los tres siguientes ficheros.
+Importante: hay que ajustar eldc(nombre y apellidos):
+base.ldif
+--------------------------------------------------
+# Definimos la estructura superior de LDAP
+dn: ou=groups,dc=nombre,dc=apellido1,dc=apellido2
+objectClass: organizationalUnit
+ou: groups
+dn: ou=people,dc=nombre,dc=apellido1,dc=apellido2
+objectClass: organizationalUnit
+ou: people
+group.ldif
+--------------------------------------------------
+# Definimos el grupo empleados
+dn: cn=empleados,ou=groups,dc=nombre,dc=apellido1,dc=apellido2
+objectClass: top
+objectClass: posixGroup
+cn: empleados
+gidNumber: 2000
+people.ldif
+--------------------------------------------------
+# Definimos el usuario pepe
+dn: cn=pepe,ou=people,dc=nombre,dc=apellido1,dc=apellido2
+objectClass: top
+objectClass: account
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: pepe
+cn: Jose Pena
+uid: pepe
+uidNumber: 2000
+gidNumber: 2000
+userPassword: pepe
+homeDirectory: /home/pepe
+loginShell: /bin/bash
+gecos: Jose Pena, Despacho 22,,
+# ... (mas usuarios, vease fichero descargado) ...
+e inserta estos nodos a la base de datos LDAP:
+ldapadd -x -D cn=admin,dc=nombre,dc=apellido1,dc=apellido2 -W -f base.ldif
+ldapadd -x -D cn=admin,dc=nombre,dc=apellido1,dc=apellido2 -W -f group.ldif
+ldapadd -x -D cn=admin,dc=nombre,dc=apellido1,dc=apellido2 -W -f people.ldif
+Las correspondientes salidas deber´ an indicar:
+3
+adding new entry "ou=people,dc=nombre,dc=apellido1,dc=apellido2"
+adding new entry "ou=groups,dc=nombre,dc=apellido1,dc=apellido2"
+adding new entry "cn=empleados,ou=groups,dc=nombre,dc=apellido1,dc=apellido2"
+adding new entry "cn=pepe,ou=people,dc=nombre,dc=apellido1,dc=apellido2"
+4. La salida se puede comprobar tambi´ en con el comando:
+ldapsearch -x -b dc=nombre,dc=apellido1,dc=apellido2
+5.Entrega: V´ ease el ´ ultimo apartado.
+8.3.2. Instalaci´ on del cliente LDAP (3 puntos)
+1. En el cliente instala el paqueteldap-utils.
+2. Edita el fichero de configuraci´ on/etc/ldap/ldap.confpara incluir:
+BASE dc=nombre,dc=apellido1,dc=apellido2
+URI ldap://servidor
+y comprueba que el cliente tiene acceso al LDAP del servidor comproban-
+do que la salida del siguiente comando es igual a la que obtuvimos en el
+servidor:
+ldapsearch -x -b dc=nombre,dc=apellido1,dc=apellido2
+3. Instala los m´ odulos PAMlibnss-ldapdylibpam-ldap. Los datos que
+tenemos que poner son el servidor LDAP, el nombre distintivo y el admi-
+nistrador. Luego le decimos que use LDAP para la configuraci´ on de usuarios
+y que cree los directorioshomeautom´ aticamente.
+Servidor ldap:ldap://servidor
+Nombre distintivo:dc=nombre,dc=apellido1,dc=apellido2
+Cuenta LDAP para root (usuarioadmin):
+cn=admin,dc=nombre,dc=apellido1,dc=apellido2
+Le indicamos que use LDAP en todos los ficheros de configuraci´ on
+relacionados con usuarios y de grupos.
+Marcamos la opci´ on para que las cuentas se creen autom´ aticamente
+en el primer acceso del usuario.
+Vuelve a comprobar los datos introducidos con:
+dpkg-reconfigure ldap-utils libnss-ldapd libpam-ldap
+4
+4. Comprueba la configuraci´ on elname service switchdel fichero/etc/nsswitch.conf,
+a˜ nadiendo la palabraldapa las l´ ıneas:
+passwd: files systemd ldap
+group: files systemd ldap
+shadow: files systemd ldap
+gshadow: files systemd ldap
+5. Actualiza PAM con el comandopam-auth-update. Si el comando nos dice
+que el fichero se ha modificado localmente y no admite sobreescribir, usarlo
+con la opci´ onpam-auth-update --force.
+6. Reinicia la m´ aquina cliente.
+7. Comprueba que el usuario a˜ nadido al LDAP (pepe) puede entrar en la
+cuenta del cliente y en su directorio home.
+NOTA: Solo hemos instalado el cliente LDAP en la m´ aquina cliente y no en
+la m´ aquina servidor, por lo que el usuariopepes´ olo es v´ alido en la m´ aquina
+cliente.
+8.Entrega: Mostrar en el servidor una ejecuci´ on del comandoldapsearch
+-x -b dc=nombre,dc=apellido1,dc=apellido2 | lessy en el cliente el
+acceso por SSH y la creaci´ on del directoriohomede un usuario.
+5

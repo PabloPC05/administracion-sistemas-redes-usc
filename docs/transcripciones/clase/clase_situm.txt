@@ -1,0 +1,92 @@
+# clase_situm.m4a (idioma detectado: es, p=1.00)
+
+[00:00:00] El segundo no, pero también hay una forma de decirlo, para meter casi todo, y no queremos eso.
+[00:00:14] Entonces para el verdad eso, que puesto cero cero todo, así de verdad, acabamos.
+[00:00:19] Porque puesto cero cero también le haría problema, y eso es muy bien para nosotros.
+[00:00:25] Bueno entonces, poniendo eso, con el discofil ya sabemos a qué interfaz nos estamos refiriendo.
+[00:00:30] La parte del 0, 1, 0 y 1, digo, 1 y 2, va a salir 1 y 2, 7 y 2.
+[00:00:38] De 6, 4, 5 y 2, 7 y 6. Repetido de 5 veces.
+[00:00:47] ¿Qué más? Bueno, la medida teníamos para el 21, si lo ponemos a la pasadela,
+[00:00:56] para poner un cuarto de edificio, para conectarnos desde el uso de portátil.
+[00:01:01] En este caso, para el 4 de paese.
+[00:01:05] Desde el portátil solo podemos conectarnos directamente a los que hemos conectado con el 4 de paese.
+[00:01:13] Para conectamos al 21, tendríamos que conectar a la primera pasadela,
+[00:01:18] y después a través de la vez, podemos ir en aquí.
+[00:01:24] Y salimos de los que hemos llevado.
+[00:01:27] Si lo ponemos muy bien, desde la pasadela podemos pasar aquí.
+[00:01:31] En un SSH.
+[00:01:34] Y luego nada, una vez que hayamos una vez montada el 5 a 2,
+[00:01:40] es como si ya tuviesen los cables echufados.
+[00:01:43] Ahora se lo tenés que configurar interfaces y rutas entre teniavos y interfaces.
+[00:01:52] El que tenes o punto com.
+[00:01:54] El que te cosme.
+[00:01:58] Usar el conflito para comprobar.
+[00:02:00] El robo y también para ver qué rutas hay.
+[00:02:05] Hay que formar un trozo de código para que tenga buen interface.
+[00:02:09] Tienes que mirar en la figura que hay pesques.
+[00:02:21] Por ejemplo, la pasadela.
+[00:02:25] El interfaz conectado con el 4 robo,
+[00:02:28] es de 5 HGT-D.
+[00:02:30] Por ejemplo, tenemos configuración dinámica,
+[00:02:33] y ahora lo que tenemos es la cuerda.
+[00:02:35] Que lo suba de fa.
+[00:02:37] Así que tendríamos que crear un pollo,
+[00:02:39] para ponerlo así, para que quede de mal.
+[00:02:41] Y el servidor también tenemos que crear
+[00:02:45] un trozo de código para apagar a un pelo,
+[00:02:48] para ponerlo bien.
+[00:02:50] Dibirte uno,
+[00:02:51] pues solo la tarjeta que tiene,
+[00:02:53] es lo último.
+[00:02:55] Es lo que va a hacer la tarjeta.
+[00:02:58] Y al final tenemos que tener todo tipo de colecciones,
+[00:03:01] de todas las máquinas,
+[00:03:02] y como interfaz.
+[00:03:07] Bueno, será el siguiente paso a paso,
+[00:03:13] que la corrupción tenga la máquina.
+[00:03:18] El primero, lo que es típico,
+[00:03:20] es centrarlo en la pasadela,
+[00:03:21] que es lo más fácil.
+[00:03:24] El último conjunto de la pasadela,
+[00:03:26] es el que va a ser el que va a cerrar.
+[00:03:29] No se pasa el servidor,
+[00:03:31] se puede cerrar los pequeños.
+[00:03:33] No se pasa los pequeños.
+[00:03:36] Bueno, y una vez que tenemos contado la vez,
+[00:03:40] la práctica 8, que ya es la última,
+[00:03:44] consiste en montar servicios.
+[00:03:48] De la cuarta máquina que tenemos,
+[00:03:50] una la llamamos servidor,
+[00:03:51] y otra, cliente uso.
+[00:03:53] Vuelvamos a instalar ahí,
+[00:03:55] un servidor, un cliente de Facebook,
+[00:03:57] un cliente de Facebook,
+[00:03:59] de la cuarta clase...
+[00:04:01] Vamos a instalar también
+[00:04:03] que el servidor, el 7.1,
+[00:04:05] un servicio de Samba,
+[00:04:07] y también un servicio de L'Edat.
+[00:04:11] El servicio de L'Edat está explicado
+[00:04:13] aquí clase, de momento.
+[00:04:16] Se성이 con clase que también hay video,
+[00:04:18] los apuntes,
+[00:04:21] donde ese es vuestro paso,
+[00:04:23] como sobrepictado.
+[00:04:27] Si tenéis aquí un vídeo que se explica, creo que me hayis sabido y yo le doy mucho más parte, paso a paso todo lo que hay que continuar.
+[00:04:37] No vamos a hacer mucho también el vídeo.
+[00:04:40] Creo que vamos a ver ese vídeo primero y seguiréis los pasos del vídeo.
+[00:04:49] Con esta serie de la última práctica, la fecha a mí te emplea esta cosa.
+[00:04:56] El calentador es antiguo para que podáis hacer todo lo que hay ahí.
+[00:05:01] Alguna partida.
+[00:05:05] Bueno, voy a repasar muy bien.
+[00:05:08] Pasamos a la cadena de recorrección.
+[00:05:11] Muy bien.
+[00:05:14] A partir de la partida.
+[00:05:29] Si tenéis que grabar los comandos, que es el más rápido.
+[00:05:32] Ya no se falta el punto aquí.
+[00:05:36] Si te clavas los comandos ya no te enseñamos el 5.5.
+[00:05:41] Si te hagas el 5, sí.
+[00:05:43] Si te hagas el final, para los comandos no te hagas el 5.
+[00:05:47] Si te hagas el 5, no te hagas el 10.
+[00:05:51] Si te hagas el 10, no te hagas el 10.
+[00:05:54] Ahora, si te hagas el 10, buscad el comando.

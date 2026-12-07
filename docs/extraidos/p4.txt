@@ -1,0 +1,103 @@
+4. Pr´ acticas de gesti´ on de procesos
+Entrega.Enviar por la USC virtual un fichero de texto plano con las respuestas
+a los apartados 1–3, y mostrar en clase la instalaci´ on realizada en los apartados
+4 y 5.
+4.1. Uso de CPU (2.5 puntos)
+Se proporcionan tres ejecutables:test1,test2ytest3. Los siguientes ejer-
+cicios se pueden realizar en cualquier ordenador Linux y se pide contestar a las
+siguientes preguntas en un fichero de texto plano.
+1. Busca con APT el paquete que contiene al comandokillalle instala este
+paquete y tambi´ enstrace,at,dumpybsdmainutils.
+2. Determina el n´ umero de n´ ucleos l´ ogicos (incluyendo el hyperthreading) que
+tiene nuestro procesador leyendo el archivo/proc/cpuinfoo ejecutando
+los comandosnprocolscpu.
+3. Ejecuta el programatest1en background (si es necesario ponle permiso de
+ejecuci´ on,chmod +x test*) y examina su ejecuci´ on con el comandotop.
+Pulsafy selecciona para visualizar el n´ ucleo en el que se est´ an ejecutando
+los procesos y el n´ umero de hilos que tienen los procesos. ¿Cu´ antos procesos
+e hilos crea el programatest1? ¿En qu´ e n´ ucleo se ejecutan?
+4. ¿test1es un programa de uso intensivo de CPU o de memoria? Justif´ ıcalo
+explicando los valores de los campos que muestra top para ese proceso.
+5. Utiliza el comandokillcon la se˜ nal de parada, para poner en pausa tem-
+poralmente a uno de los procesostest1. ¿Qu´ e valores muestra ahoratop
+para los distintos procesostest1? Reanuda la ejecuci´ on del proceso parado
+con otra se˜ nalkill.
+6. Mata conkillo conkillalltodos los procesostest1.
+7. Como usuario, examina los l´ ımites del sistema conulimit -a. Cambia el
+tiempo m´ aximo de CPU a 5 segundos. Ejecuta en esa terminaltest1en
+primer plano (foreground). ¿Qu´ e ocurre? ¿Por qu´ e?
+NOTA:ulimitsolo tiene efecto en el shell actual, por lo que bastar´ a con
+cerrar la terminal para restaurar el sistema.
+8.Entrega:Un fichero de texto conteniendo las respuestas de los apartados
+4.1, 4.2 y 4.3.
+1
+4.2. An´ alisis de procesos (2.5 puntos)
+1. Tras matar los procesos anteriores, ejecuta una instancia detest1en fore-
+ground (primer plano) y utiliza CNTL-Z ybgpara pasarlo a background
+(segundo plano). Vu´ elvelo a pasar a foreground confgy m´ atalo con CNTL-
+C. Comprueba contopque no ha quedado ninguna instancia en ejecuci´ on.
+2. Ejecuta en background una instancia detest1y otra detest2. Compara
+contoplos recursos consumidos por ambos procesos. ¿En qu´ e se diferencia
+test2?
+3. Mata ambos procesos. Ejecuta de nuevo el procesotest2constrace -c
+durante un minuto, m´ as o menos. A continuaci´ on, detenlo con CTRL-C e
+inspecciona la salida destrace.
+¿Qu´ esyscalltiene un mayor n´ umero de llamadas? (la operaci´ on de cada
+syscallse puede consultar con el comandoman).
+¿Qu´ e significa? ¿Coincide con los datos observados contop?
+4. Ejecuta de nuevostracesobretest2sin la opci´ on-c. Considera v´ alidas
+las llamadas aunque den errores al reservar memoria (el programa se ha
+dise˜ nado as´ ı para no ralentizar al ordenador).
+Examina las llamadas de reserva de memoria y una vez estabilizada la
+situaci´ on determina la memoria en bytes que se est´ a solicitando reservar en
+cada llamada ¿cu´ antas p´ aginas de memoria se reservan en cada llamada?
+Nota: para conocer el tama˜ no de la p´ agina utilizagetconf PAGESIZE.
+5.Entrega:Un fichero de texto conteniendo las respuestas de los apartados
+4.1, 4.2 y 4.3.
+4.3. Funciones (2.5 puntos)
+1. Como usuario, ejecutastrace -c ./test3durante unos 20 segundos. De-
+tenlo con CTRL-C y observa la salida destrace. ¿Qu´ esyscalltiene un
+mayor n´ umero de llamadas? ¿Qu´ e significa?
+2. Ejecuta de nuevotest3sinstrace, pero en foreground. Inspecciona el
+directorio de/procpara ese proceso y, en funci´ on de la informaci´ on que
+nos proporcionan los descriptores de fichero en este directorio, averigua los
+ficheros o seudoficheros a los que est´ a accediendo el programa (se necesitar´ a
+ver hacia a d´ onde apuntan los enlaces simb´ olicos).
+3. Intenta detenertest3con CTRL-C. Luego int´ entalo conkill -KILL pid.
+¿Qu´ e se˜ nales se est´ an enviando en cada caso y por qu´ e este comportamien-
+to? (Pista: el c´ odigo fuente contiene una l´ ıneasignal(SIGINT,SIGIGN)).
+2
+4.Entrega:Un fichero de texto conteniendo las respuestas de los apartados
+4.1, 4.2 y 4.3.
+4.4. Automatizaci´ on de tareas (1.5 puntos)
+Seg´ un lo explicado en el apartado 3.5 de los apuntes (automatizaci´ on de ta-
+reas), realiza los siguientes ejercicios en la m´ aquina cliente:
+1. Como un usuario (no root) programa una tarea para imprimir el texto
+"Hola Mundo"en un minuto a partir de este momento. Durante la espera
+visualiza las tareas pendientes. ¿C´ omo se recibe la salida de la tarea?
+2. Como administrador crea un script (con permiso de ejecuci´ on) en el direc-
+torio/usr/local/bincon el siguiente contenido:
+#!/bin/bash
+echo "* Control de usuarios $(date)" >> /var/log/trabajan.log
+w >> /var/log/trabajan.log
+y programa una tarea decronpara que el script se ejecute peri´ odicamente
+cada 2 minutos (no olvides poner un retorno de l´ ınea al final de la senten-
+cia). Durante la espera lista las tareas pendientes. Pasado un tiempo lee el
+contenido del fichero/var/log/trabajan.log.
+3.Entrega:Mostrar la salida del comandodnsdomainname, la ejecuci´ on del
+comandoaty el contenido del fichero/var/log/trabajan.log.
+4.5. Backups (1 punto)
+Seg´ un lo explicado en el apartado 3.6 de los apuntes (copias de seguridad),
+realiza los siguientes ejercicios en la m´ aquina cliente:
+1. Instala en el cliente el paquetedump.
+2. Dentro delhomede un usuario (no root) crea un directorio y haz un backup
+de nivel 0 de/homeusando como dispositivo el fichero/root/cinta0.dump.
+3. Crea un fichero dentro del directorio anterior y haz un backup de nivel 5
+de/homeusando como dispositivo el fichero/root/cinta5.dump.
+4. Borra el directorio creado y su contenido.
+5. Ve a/rooty restaura los elementos borrados usando primero la cinta de
+nivel 0 y luego la de nivel 5. ¿A d´ onde han ido a parar los elementos res-
+taurados?
+6.Entrega:Mostrar la salida del comandodnsdomainnamey los elementos
+restaurados.
+3

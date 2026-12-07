@@ -1,0 +1,170 @@
+5. Pr´ acticas de gesti´ on de archivos
+Entrega.En el ejercicio defindenviar por la USC virtual un fichero de tex-
+to plano coteniendo los comandos. En el ejercicio de LVM mostrar en clase la
+configuraci´ on de acuerdo con el v´ ıdeo de ejemplo.
+5.1. Ejercicio de find (2 puntos)
+Este ejercicio puede realizarse en cualquier ordenador con Linux.
+Descomprime el ficheropruebas.tgzcon las opcioneszxpvfpara preservar
+los permisos. Desde el directorio en que se descomprimi´ o apruebas(sin entrar
+en este) indica c´ omo se utilizar´ ıa el comandofindpara buscar lo siguiente:
+1. Cualquier tipo de fichero que tenga los permisos exactosr-xrw-rwx.
+[ salida correcta (incluye un path):fich567.txt]
+2. Cualquier tipo de fichero que tenga al menos los permisosrwpara el grupo
+yrwxpara otros.
+[ salida correcta:fich067.txt, fich077.txt, fich167.txt, fich177.txt,
+fich267.txt, fich277.txt, fich367.txt, fich377.txt, fich467.txt,
+fich477.txt, fich567.txt, fich577.txt, fich667.txt, fich677.txt,
+fich767.txt, fich777.txt]
+3. Con un solo comandofind, los ficheros regulares*.txtsin importar may´ uscu-
+las y min´ usculas y que tengan un tama˜ no igual o superior a 10 bytes y los
+directorios*.bak(bak en minscula).
+[ salida correcta:fich.TXT,dir.bak].
+4. Los ficheros regulares*.texque no se encuentren en el subdirectoriomal
+(nota: este comando requiere la opcion-print).
+[ salida correcta:2.tex,3.tex].
+5. Copiar en el sudirectoriopruebas/antiguoslos ficheros regulares que ten-
+gan fecha de modificacion anterior a un a˜ no.
+[ salida correcta:hace un ano.txt].
+1
+5.2. A˜ nadir a lvm nuevo disco y ampliar swap (2 puntos)
+Realiza este y los siguientes ejercicios en la m´ aquina virtual servidor. En la
+siguiente figura se muestra el sistema de ficheros del servidor indicando en rojo
+los elementos que se pide a˜ nadir y en amarillo las modificaciones que se pide
+realizar.
+ampliar
+ampliar
+swapvol2 swapvol tmpvol varvol rootvol usrvol
+2 GB 2GB +20 GB +30 GB +resto
+nuevo ampliar ampliarVolumenes
+logicos:
+Cifrado:
+homevol
+de ficheros:
+Sistema nuevo ampliar ampliar
+aleatorio aleatorio contrasena contrasena
+-> fichero -> fichero
+nuevo ampliar
+swap swap btrfs ext4 ext4 ext3 XFS
+46 GB 68 GB 51 GB 4 GB
+/dev/sda1
+/dev/sdc1 /dev/sda3 /dev/sdb1 LVM:
++contras.
+-> fichero
+ampliar nuevo
+/dev/sda2
+En la siguiente tabla se recuerda la denominaci´ on de los dispositivos (aunque
+debe tenerse en cuenta que no todos los vol´ umenes l´ ogicos estar´ an cifrados):
+Particionado disco: /dev/sdc→/dev/sdc1
+Grupo vol´ umenes: /dev/sdc1→nombre apellidos
+Volumen l´ ogico: nombre apellidos→volumen
+(/dev/mapper/nombre apellidos-volumen)
+Cifrado: /dev/mapper/nombre apellidos-volumen
+→nombre apellidos-volumen crypt
+Formateo: /dev/mapper/nombre apellidos-volumen crypt
+Montado: /dev/mapper/nombre apellidos-volumen crypt→/dir
+En la m´ aquina servidor (que dispone de dos discos configurados con LVM),
+a˜ n´ adele un tercer disco de 75 GB siguiendo los siguientes pasos:
+1. En virtualbox, en la configuraci´ on del almacenamiento, a˜ nade a la m´ aquina
+servidor un nuevo disco virtual de 75 GB en el controlador SATA.
+2. Ya dentro de la m´ aquina servidor utilizafdiskpara crear una ´ unica parti-
+ci´ on en el tercer disco, que ocupe todo el disco.
+2
+3. Crea un nuevo volumen f´ ısico (pvcreate) que incluya toda esta partici´ on
+y extiende el grupo de volumen existente (vgextend) para que incluya este
+nuevo volumen f´ ısico.
+Para crear un nuevo volumen l´ ogico de 2 GB, que usaremos como segunda
+´ area deswap, seguiremos los siguientes pasos:
+1. Crea el volumen l´ ogico de 2 GB en el grupo de vol´ umenes ya existente
+(lvcreate), poni´ endole como etiquetaswapvol2. Comprueba que se crea
+el nuevo dispositivo/dev/mapper/{etiqueta del gv}-swapvol2.
+2. Cifra el nuevo volumen l´ ogico con cifradonoLUKS y clave aleatoria de
+/dev/urandom(con el comandocryptsetup), poni´ endole como etiqueta
+{etiqueta del gv}-swapvol2 crypt. Comprueba que se crea el nuevo dis-
+positivo/dev/mapper/{etiqueta del gv}-swapvol2 crypt.
+3. Inicia el dispositivo cifrado conmkswapy act´ ıvalo como nueva ´ area deswap
+conswapon.
+4. A˜ nade una nueva l´ ınea al fichero/etc/crypttabpara que se descifre en el
+arranque. El formato ser´ a el mismo que la delswapque ya tenemos.
+5. A˜ nade una nueva l´ ınea al fichero/etc/fstabpara que este nuevoswapse
+active en el arranque. El formato ser´ a el mismo que la delswapya existente.
+6. Reinicia el sistema y comprueba que las dos ´ areas deswapest´ an activas.
+7.Entrega: V´ ease el ´ ultimo apartado.
+5.3. Extender una partici´ on (2 puntos)
+Para extender y cifrar la particion de/tmp(que deber´ ıa ser de 25 GB,ext3
+y estar sin cifrar) a˜ nadi´ endole 20 GB m´ as, seguiremos los siguientes pasos:
+1. Extiende el volumen l´ ogico detmpen 20 GB.
+2. Extiende el sistema de ficheros en caliente, esto es, sin desmontar el sistema
+de ficheros (tarda un rato). Para ello usa el comandofsadmsin especificar el
+tama˜ no para que use el m´ aximo disponible en el volumen l´ ogico. Al finalizar,
+comprueba condfque tiene el nuevo tama˜ no.
+3. Comenta (sin borrar) en/etc/fstabla l´ ınea de/tmpy reinicia la m´ aquina
+virtual (si solo desmontamos el sistema de ficheros cuando ejecutemos el
+comandocryptsetupnos va decir que el volumen est´ a en uso; otra opci´ on
+ser´ ıa buscar los procesos que lo est´ an usando y matarlos).
+No sobreescribas conddel sistema de ficheros, puesto que Virtualbox los
+entender´ ıa como datos y har´ ıa que la m´ aquina virtual creciese a 80 GB.
+3
+4. Cifra el volumen l´ ogico formate´ andolo concryptsetupy LUKS, con un
+cifrado por contrase˜ na, que el comando nos pedir´ a.
+5. Activa (abre) el volumen l´ ogico cifrado usando la contrase˜ na que acabamos
+de poner.
+6. Crea de nuevo el sistema de ficherosext3sobre el dispositivo cifrado puesto
+que la operaci´ on anterior ha borrado todo.
+7. Obt´ en el UUID del volumen l´ ogico (del dispositivo que no tienecrypt).
+8. A˜ nade una nueva l´ ınea al fichero/etc/crypttabpara que se descifre en el
+arranque. Utiliza el mismo formato que las existentes para los otros vol´ ume-
+nes. Para referenciar a la partici´ on de disco puede usarse tanto el dispositivo
+cifrado como el UUID del volumen l´ ogico (UUID del dispositivo sin cifrar).
+9. Reinicia la m´ aquina virtual (deber´ ıa pedir una contrase˜ na m´ as en el inicio,
+para descifrar el volumentmp). Comprueba que el volumen cifrado detmp
+aparece en/dev/mapper.
+10. Modifica en el fichero/etc/fstabla l´ ınea detmppara que se monte el
+dispositivo cifrado (descomenta la l´ ınea y a˜ n´ adele la extension crypt).
+Comprueba que se puede montar el dispositivo conmount /tmp. Si da alg´ un
+tipo de error vuelve a comentar la l´ ınea, puesto en que caso de problema la
+m´ aquina podr´ ıa no arrancar.
+11. Si todo fue bien, recuerda volver a poner al directorio/tmplos permisos
+adecuados (incluyendo elsticky bit).
+12. Reinicia el sistema (deber´ ıa pedir una contrase˜ na m´ as en el inicio, pera
+descifrar el volumentmp) y comprueba que/tmpest´ a montado y tiene el
+nuevo tama˜ no.
+13.Entrega: V´ ease el ´ ultimo apartado.
+5.4. Extender dos particiones en caliente (2 puntos)
+Extiende la partici´ on de/var(que deber´ ıa ser XFS, tener 40 GB y estar
+cifrada) a˜ nadiendole 30 GB y/home(que deber´ ıa serbtrfs, tener 30 GB y
+tambi´ en deber´ ıa estar cifrado) con el resto del espacio, siguiendo los siguientes
+pasos:
+1. Extiende el volumen l´ ogico devaren 30 GB.
+2. Extiende el volumen cifrado devarconcryptsetup. No hay que indicar el
+tama˜ no pues as´ ı utilizar´ a todo el espacio disponible en el volumen l´ ogico.
+4
+3. Extiende el sistema de ficheros/varen caliente (sin desmontar el sistema
+de ficheros ni indicar tama˜ no) confsadmy comprueba condfel nuevo
+tama˜ no.
+4. A˜ nade el resto del espacio libre del grupo de vol´ umenes al volumen dehome.
+Comprueba que al grupo de vol´ umenes no le queda ning´ un espacio libre.
+5. Extiende el volumen cifrado dehome.
+6. Extiende el sistema de ficheros/homeen caliente, en este caso usando el
+comandobtrfs filesystem resize max /home/(literalmente tal como
+est´ a escrito) y comprueba condf.
+7. Reinicia y comprueba los nuevos tama˜ nos de/vary/homecondf.
+8.Entrega: V´ ease el ´ ultimo apartado.
+5.5. Cambiar el sistema de cifrado (2 puntos)
+1. Crea (si no existe) en/etcun directory “keys” y tres ficheros que sirvan
+como clave de descifrado de/home,/vary/tmpsin necesidad de introducir
+por teclado la contrase˜ na.
+2. El directorio/etc/keysdeber´ ıa ser s´ olo accesible para root, y los fiche-
+ros del directorio permiso de s´ olo lectura para root. De esta forma, en el
+arranque s´ olo nos deber´ ıa pedir la clave de descifrado del directorio ra´ ız.
+3. A˜ nade con el comandocryptsetupestas nuevas claves de cifrado (nos pe-
+dir´ a la clave antigua). No borraremos la clave antigua, aunque podr´ ıa ha-
+cerse.
+4. Comprueba los slots de claves de los tres vol´ umenes l´ ogicos.
+5. Modifica el fichero/etc/crypttabpara que el descifrado se haga a partir
+de los ficheros de claves.
+6. Comprueba que en el arranque solo nos pide la clave de descifrado del
+directorio ra´ ız.
+7.Entrega: Mostrar que el arranque pide una sola clave y la ejecuci´ on de los
+comandos:pvs,vgs,lvs,ls /dev/mapper,freeydf -h.
+NOTA: Ya no usuaremos m´ as la m´ aquina virtual servidor.
+5

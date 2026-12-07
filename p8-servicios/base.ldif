@@ -1,0 +1,8 @@
+# Definimos la estructura superior de LDAP
+dn: ou=groups,dc=pablo,dc=pardo,dc=cotos
+objectClass: organizationalUnit
+ou: groups 
+
+dn: ou=people,dc=pablo,dc=pardo,dc=cotos
+objectClass: organizationalUnit
+ou: people

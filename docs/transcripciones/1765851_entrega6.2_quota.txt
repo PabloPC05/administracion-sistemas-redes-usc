@@ -1,0 +1,10 @@
+# 1765851_entrega6.2_quota.mp4 (idioma detectado: es, p=1.00)
+
+[00:00:00] Voy a comprobar las cuotas, me conecto al cliente 1 con el usuario cuota que es el usuario que cree.
+[00:00:17] Voy a ver mi nombre de dominio.
+[00:00:21] Vale, veo las cuotas.
+[00:00:24] Veo que tengo 5 ficheros y mi cuota son 10. Voy a pasarme de 10.
+[00:00:33] Voy a seguir.
+[00:00:43] Me sale un mensaje que me he pasado la cuota.
+[00:00:49] Tengo 11. Voy a ver si puedo pasarme del 15.
+[00:00:54] No puedo pasarme, con lo cual las cuotas están bien establecidas.

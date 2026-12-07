@@ -1,0 +1,8 @@
+﻿dpkg -l 'b*s'
+dpkg -S /usr/bin/yes
+dpkg-reconfigure tzdata
+dpkg -i why3_1.8.0-2+b1_amd64.deb
+dpkg -l why3
+dpkg -s why3
+dpkg -L why3
+dpkg --purge why3

@@ -1,0 +1,177 @@
+2. Pr´ acticas de instalaci´ on de software
+Entrega:1) Se deber´ a mostrar en clase el funcionamiento de las pr´ acticas tal
+como se muestra en los v´ ıdeos de ejemplo.
+2) Mantener los ficheros temporales de los paquetes generados o compilados (no
+borrar los paquetes usados en la instalaci´ on o compilaci´ on).
+3) Adem´ as, se recoger´ an en un fichero de texto los comandos DPKG utilizados.
+Preparaci´ on de las conexiones remotas:Para conectarnos a la m´ aquina
+virtual desde el terminal del PC a modo de consola, o bien para realizar una
+transferencia de ficheros entre nuestro PC y la m´ aquina virtual usaremos SSH.
+1) Desdevirtualboxy con las m´ aquinas virtuales apagadas vamos laconfi-
+guraci´ on de la m´ aquina, apartadored,opciones avanzadasyport forwardinge
+incluimos la l´ ınea primera en elcliente1y la segunda en elservidor:
+cliente1→
+servidor→
+Name Protocol Host IP Host Port Guest IP Guest Port
+guestssh TCP 127.0.0.1 2222 22
+guestssh TCP 127.0.0.1 3333 22
+Con estas reglas hemos redirigido las conexiones del puerto 2222 y 3333 de la
+m´ aquina local (nuestro PC) al puerto 22 (puerto de SSH) del cliente y servidor.
+2) Dentro de las m´ aquinas virtualescliente1yservidortecleamos:
+# apt-get install openssh-server
+Ahora cualquier programa de SSH nos permitir´ a conectarnos con la m´ aquina
+virtual (comandos ssh y sftp dels´ ımbolo del sistema,putty,filezilla, etc):
+1
+Conexi´ on desde nuestro PC
+En nuestro PC podemos utilizar cualquiera de los programas mostrados en la
+anterior figura. En el caso de usar comandos del sistema:
+1. Para conectarnos desde nuestro PC a la m´ aquina virtualcliente1en modo
+terminal tecleamos (para elservidorel puerto es 3333): 1
+PC$ssh -p 2222usuario debian@localhost
+Trabajar desde un terminal de nuestro PC tiene la ventaja de que podemos
+realizar operaciones de copiar y pegar.
+2. Para transferir ficheros tecleamos:
+PC$sftp -P 2222usuario debian@localhost
+Conmgetficherostransferimos a nuestro PC y conmputficherostransferi-
+mos a la m´ aquina virtual.
+Conexi´ on desde la m´ aquina virtual
+NOTA: Si no se podemos instalar el servidor SSH en Windows, no importa,
+puesto que no se utilizar´ a en las pr´ acticas.
+Para poder conectarnos desde una m´ aquina virtual a nuestro PC debemos
+instalar en nuestro PC un servidor SSH:
+1. Si estamos en Linux simplemente tecleamos en nuestro PC el comandosudo
+apt-get install openssh-server.
+2. Si estamos en Windows tendremos que instalar alg´ un servidor SSH de es-
+te S.O. Usualmente Windows viene con la aplicaci´ on OpenSSH, si bien
+por defecto est´ a desactivada y oculta. Para activarla, buscamos en el men´ u
+Caracter´ ısticas opcionales - A~ nadir una Caracter´ ısticay pincha-
+mos enServidor OpenSSH. Reiniciamos, vamos aServicios, buscamos
+OpenSSH SSH Servery lo iniciamos. Podemos comprobar su funcionamien-
+to conssh localhost.
+3. Para transferir ficheros desde cualquiera de las dos m´ aquinas virtuales, te-
+cleamos
+Debian$sftp usuario PC@10.0.2.2
+Conmputficherostransferimos a nuestro PC y conmgetficherostransferi-
+mos a la m´ aquina virtual.
+1Si nuestro PC es un Linux, adicionalmente podemos utilizar el escritorio gr´ afico remoto en
+SSH, incluyendo la opci´ on-X(o-Ysi estamos en un MAC).
+2
+2.1. DPKG en la m´ aquina virtual servidor (2 puntos)
+Con las opciones del comandodpkgrealiza las siguientes operaciones:
+1. Encuentra los paquetes que empiecen por la letraby acaben con la letras.
+2. Obt´ en a qu´ e paquete pertenece el archivo/usr/bin/yes.
+3. Reconfigura las opciones del paquetetzdata(datos de la zona horaria).
+(De forma similar, si quisi´ esemos cambiar el mapa de teclado, el paquete
+que tendr´ ıamos que reconfigurar ser´ ıakeyboard-configuration).
+4. Operaciones de instalaci´ on, estado y desinstalaci´ on:
+a) Usando el navegador de tu PC navega por el servidor de repositorios
+Debianhttp://ftp.es.debian.org/debian/pool/main/(o cualquier
+r´ eplica) y anota la URL del paquetewhy3adaptado a nuestra arqui-
+tectura.
+b) Desc´ argalo en el servidor con el comandowgetURL.
+c) Trata de instalarlo condpkg(da errores de dependencias).
+d) Con la opci´ on--listo-lobt´ en c´ omo ha quedado la instalaci´ on del
+paquete (una de las l´ ıneas del mensaje nos da el significado de las
+letras).
+e) Con la opci´ on de estado obt´ en las dependencias del paquete.
+f) Obt´ en los archivos que ha instalado el paquete.
+g) Finalmente purga el paquete.
+h)Entrega:V´ ease el siguiente apartado.
+3
+2.2. APT en la m´ aquina virtual servidor (2 puntos)
+Realiza las siguiente operaciones con los comandos APT:
+1. Actualiza el sistema y los paquetes a la ´ ultima versi´ on usandoapt-get.
+2. Repara los errores que pueda tener el sistema APT.
+3. Utilizaapt-cachepara identificar el paquete que contiene assh-server(ver-
+si´ on open).
+4. Instala el servidor SSH (si no lo has hecho antes) y los paquetesvim,
+net-toolsynedit.
+5. Una vez instalado el servidor ssh, transfiere un fichero de texto desde el PC
+a la m´ aquina virtualservidory luego con´ ectate desde una consola de tu
+PC a la m´ aquina virtualservidor.
+NOTA: el acceso al usuariorootporsshse encuentra deshabilitado por
+defecto, pero podemos entrar como usuario normal y luego consu -pasar
+a root.
+NOTA: Por comodidad se aconseja trabajar en la m´ aquina virtual a trav´ es
+dessh, pues esto permite realizar f´ acilmente las operaciones de copia-pega.
+6.Entrega:Mostrar el contenido del fichero de texto con los comandos utili-
+zados en el apartado de DPKG, la transferencia de este fichero desde el PC
+al servidor, y finalmente una conexi´ on por ssh desde el PC al servidor y la
+salida del comandovgs.
+2.3. APT en la m´ aquina virtual cliente (3 puntos)
+1. A˜ nade los componentescontribynon-freea la primera l´ ınea del fichero
+de fuentes deapt(binarios de la distribuci´ on).
+2. Actualiza el sistema y los paquetes a la ´ ultima versi´ on.
+3. Instala los paquetesvim,net-tools,nedity el servidor de SSH.
+4. Los siguientes paquetes que vamos a instalar ocupan mucho espacio, por lo
+que se recomienda apagar elcliente1, clonarlo con virtualbox y realizar el
+resto de la pr´ actica en la m´ aquina clonada. Una vez corregida la pr´ actica,
+se puede borrar el clon y realizar el resto de las pr´ acticas en elcliente1
+original.
+5. Utilizaapt-cachepara identificar el paquete que contiene la versi´ on Debian
+defirefox. Inst´ alalo.
+4
+6. Para instalar el entorno gr´ afico en la m´ aquina virtual:
+Instala el sistema de ventanas X11 (xorg), el entorno de escritorio
+xfce4y el display managerxdm.
+Utilizasystemctlsobrelightdm(oxdmsi se eligi´ o este ´ ultimo) para
+iniciar el sistema de ventanas. Para entrar en la m´ aquina desde el
+entorno de ventanas es necesario reiniciar antes.
+NOTA: En la versi´ onxdmno se ve el recuadro donde escribir el usuario,
+pero se puede escribir el nombre en la pantalla y a continuaci´ on la
+contrase˜ na.
+Utiliza el mismo comando con la correspondiente opci´ on para desha-
+bilidar el gestor de ventanas en el siguiente arranque.
+7. Compilaci´ on del paquetencftpa partir de las fuentes de la distribuci´ on:
+Usaapt-get source --compilepara obtener las fuentes y compilar
+el paquete, lo que probablemente d´ e error.
+Resuelve las dependencias conapt-get build-depy repite el anterior
+comando.
+Usadpkgpara instalar el.debgenerado.
+8. Instalaci´ on de paquetes RPM:
+a) Instalaalien(traductor de paquetes).
+b) Descarga desde la p´ agina de la materia un paquete con formato.rpm,
+en concreto,xsnow-3.8.5-1.fc43.x86 64.rpm.
+c) Convi´ ertelo al formato.debusandoalien.
+d) Instala condpkgel paquete generado, busca el ejecutable condpkgy
+comprueba conlddque librer´ ıas faltan.
+e) Busca conapt-cacheel nombre de los paquetes que faltan y que
+contienen las librer´ ıas (comienzan con el mismo nombre que la librer´ ıa,
+pero tienen un n´ umero al final) e inst´ alalas conapt-get.
+f) Ejecuta el programa desde el entorno gr´ afico.
+9.Entrega:V´ ease el ´ ultimo apartado.
+5
+2.4. Pr´ actica de compilaci´ on (2 puntos)
+En la m´ aquina cliente:
+1. Con el navegador busca eltar.gzdegnuchessy baja la versi´ ongnuchess-
+6.2.9.tar.gz.
+2. Instala las dependencias necesarias para compilarlo conapt-get build-dep
+3. Descomprime, configura, compila e instala a mano el programa (contar,
+make, etc).
+4. Identifica conwhichowhereisel directorio al que ha ido a parar el ejecu-
+table de gnuchess y obt´ en las librer´ ıas din´ amicas que usa.
+5.Entrega:V´ ease el ´ ultimo apartado.
+2.5. Pr´ actica de repositorios (1 punto)
+En la m´ aquina cliente instalaremosdeadbeef, que no est´ a en los reposito-
+rios oficiales, por lo que debemos a˜ nadir otro repositorio a las fuentes deapt.
+Sigue los pasos indicados enhttp://deb-multimedia.orgpara a˜ nadir el nuevo
+repositorio:
+1. Busca el apartado que coincida con nuestra versi´ on de Debian (trixie),
+que en el caso de que la desconozcamos la podemos determinar ejecutando
+el comandolsb release -a.
+2. A˜ nade el URI adecuado al fichero de fuentes/etc/apt/sources.list.
+Aseg´ urate de incluir la componentenon-freepara los binarios.
+3. Descarga conwgete instala condpkgel fichero de claves del repositorio
+(deb-multimedia-keyring 2024.9.1 all.deb).
+4. Actualiza el sistema.
+NOTA: si este servidor falla se puede probar con una r´ eplica.
+5. Comprueba conapt-cache policyque el nuevo repositorio est´ a activo.
+6. Instala el paquete dedeadbeef.
+7.Entrega:Mostrar la salida de los comandosdnsdomainname,systemctl
+status lightdm(osystemctl status xdmsi se ha instalado esta versi´ on),
+whereis firefox,whereis ncftp,whereis gnuchess,whereis xsnow,
+whereis deadbeef,xsnow -vyldd{ruta al ejecutable de xsnow}, adem´ as
+deapt-cache policymostrando el repositoriodeb-multimedia.orgy unls
+mostrando el contenido del directorio donde se encuentran los ficheros de
+trabajo dencftp,xsnowygnuchess.
+6

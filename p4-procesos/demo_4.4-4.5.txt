@@ -1,0 +1,78 @@
+DEMO EN CLASE - P4 apartados 4.4 y 4.5 (en cliente1)
+=====================================================
+(Esto no se entrega: es la chuleta para enseñarlo en clase. Sigue el
+orden de los vídeos de ejemplo del profesor.)
+
+
+ANTES DE CLASE (unos 5 minutos antes de que te toque)
+-----------------------------------------------------
+1. Arranca cliente1 en UTM y espera a "cliente1 login:".
+2. En Ghostty, conéctate como pablo (contraseña de pablo):
+     TERM=xterm-256color ssh -o PubkeyAuthentication=no pablo@192.168.64.4
+   Si no conecta, mira la IP en la ventana de UTM (entra como root y
+   ejecuta: ip -br a) y usa esa.
+3. Programa la tarea "Hola Mundo" para que el correo esté listo en la demo:
+     echo 'echo "Hola Mundo"' | at now + 1 minute
+     atq                -> sale la tarea pendiente
+   Espera 1 minuto:
+     atq                -> ya no sale nada
+4. Sal de la conexión con: exit
+   (así, al volver a entrar en la demo, saldrá "You have new mail")
+
+
+DEMO 4.4 (at y cron)
+--------------------
+1. Conéctate otra vez:
+     TERM=xterm-256color ssh -o PubkeyAuthentication=no pablo@192.168.64.4
+   Al entrar saldrá "You have new mail".
+
+2. Lee el correo con la salida de la tarea at:
+     mail
+     1                  -> abre el mensaje: "Output from your job" ... Hola Mundo
+     x                  -> sale SIN borrar el mensaje (con q se movería a mbox)
+   Si te preguntan: la salida de una tarea at se recibe por CORREO local del
+   usuario que la programó.
+
+3. Hazte root y enseña el log de cron:
+     su -               (contraseña de root)
+     tail -n 15 /var/log/trabajan.log
+   Sale una entrada "* Control de usuarios ..." cada 2 minutos (tail enseña
+   solo las últimas; con cat salen cientos porque cron lleva días
+   ejecutándose. Los huecos o repeticiones son de cuando el Mac se suspende).
+   Si te piden ver cómo está programado:
+     crontab -l         -> */2 * * * * /usr/local/bin/trabajan.sh
+     cat /usr/local/bin/trabajan.sh
+
+4. Enseña el dominio:
+     dnsdomainname      -> pablo.pardo.cotos
+
+
+DEMO 4.5 (dump y restore)
+-------------------------
+1. (como pablo; si eres root, sal con exit)
+     dnsdomainname      -> pablo.pardo.cotos
+
+2. Hazte root y enseña lo restaurado en /root:
+     su -
+     ls                 -> cinta0.dump  cinta5.dump  pablo  restoresymtable ...
+     cd pablo
+     ls                 -> aparece el directorio copia
+     cd copia
+     ls                 -> fichero.txt
+
+Si te preguntan:
+- ¿A dónde han ido a parar los elementos restaurados? A /root (el
+  directorio desde donde se ejecutó restore), en /root/pablo/copia, no a
+  su sitio original /home/pablo/copia.
+- ¿Qué se hizo? (ya hecho el 28-oct, como root)
+    dump -0u -f /root/cinta0.dump /home    copia completa (copia vacío)
+    dump -5u -f /root/cinta5.dump /home    copia incremental (tras crear fichero.txt)
+    rm -r /home/pablo/copia                borrar
+    cd /root
+    restore -r -f cinta0.dump              primero la completa
+    restore -r -f cinta5.dump              luego la incremental
+- Nivel 0 = copia completa. Nivel 5 = solo lo que cambió desde la última
+  copia de nivel más bajo (la 0).
+- Hace falta -u para que dump apunte la copia en /etc/dumpdates; sin -u la
+  de nivel 5 se hace como completa.
+- restoresymtable lo crea restore -r: es normal que esté.

@@ -1,0 +1,8 @@
+# Dependencias del pipeline de transcripcion (videos .mp4 -> .txt/.srt).
+# Entorno recomendado (aislado, reproducible):
+#   uv venv .venv-transcribe --python 3.11
+#   .venv-transcribe\Scripts\activate   (o: source .venv-transcribe/bin/activate)
+#   uv pip install -r scripts/requirements-transcribe.txt
+# Alternativa sin crear venv (uv cachea los paquetes):
+#   uv run --with faster-whisper --no-project python scripts/transcribir_videos.py --help
+faster-whisper>=1.0

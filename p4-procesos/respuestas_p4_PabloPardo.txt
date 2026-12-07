@@ -1,0 +1,304 @@
+PRÁCTICA 4 - GESTIÓN DE PROCESOS - Respuestas 4.1, 4.2 y 4.3
+Pablo Pardo Cotos
+
+He hecho la práctica en una máquina virtual con Ubuntu 24.04 en un Mac con
+procesador ARM, así que he usado las versiones ARM de los programas
+(test1-arm, test2-arm y test3-arm).
+
+
+4.1. USO DE CPU
+
+1. Paquete de killall
+$ apt search killall
+psmisc/noble,now 23.7-1build1 arm64 [instalado]
+  Herramientas que utilizan el sistema de archivos proc
+
+sysvinit-utils/noble,now 3.08-6ubuntu3 arm64 [instalado, automático]
+  herramientas del estilo de System-V
+
+El comando killall está en el paquete psmisc.
+
+$ sudo apt install psmisc strace at dump bsdmainutils
+psmisc ya está en su versión más reciente (23.7-1build1).
+strace ya está en su versión más reciente (6.8-0ubuntu2).
+Se instalarán los siguientes paquetes NUEVOS:
+  at bsdmainutils dump ncal
+
+2. Número de núcleos lógicos
+$ nproc
+4
+$ grep -c ^processor /proc/cpuinfo
+4
+
+El procesador tiene 4 núcleos lógicos.
+
+3. Procesos e hilos de test1
+$ ./test1-arm &
+$ top          (pulsando f he activado las columnas nTH, número de hilos,
+                y P, núcleo en el que se ejecuta)
+
+%Cpu(s):100,0 us,  0,0 sy,  0,0 ni,  0,0 id, ...
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN       nTH P
+   6191 pablo     20   0   17412    648    580 S 199,7   0,0   2:58.38 test1-arm     3 0
+   6192 pablo     20   0   17412    524    456 S 199,7   0,0   2:58.36 test1-arm     3 3
+
+test1 crea 2 procesos (6191 y 6192) y cada uno tiene 3 hilos, así que en
+total son 6 hilos.
+
+Pulsando H en top se ven los hilos por separado:
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN       nTH P
+   6193 pablo     20   0   17412    648    580 R  99,9   0,0   2:50.02 test1-arm     3 2
+   6194 pablo     20   0   17412    524    456 R  99,9   0,0   2:50.02 test1-arm     3 1
+   6196 pablo     20   0   17412    524    456 R  99,9   0,0   2:49.96 test1-arm     3 0
+   6195 pablo     20   0   17412    648    580 R  99,7   0,0   2:49.93 test1-arm     3 3
+
+En cada proceso hay 2 hilos trabajando y uno parado (el principal, que no
+gasta CPU). Los 4 hilos que trabajan están cada uno en un núcleo distinto
+(0, 1, 2 y 3), así que entre todos ocupan los 4 núcleos del procesador.
+En la captura solo salen esos 4 hilos (cada número es un hilo, no un
+proceso); los 2 principales están parados y quedan más abajo en la lista.
+
+4. ¿Uso intensivo de CPU o de memoria?
+Es un programa que usa mucho la CPU y casi nada de memoria:
+- %CPU: cada proceso está al 199,7 %, o sea, usa casi 2 núcleos enteros. Entre los dos llenan los 4 núcleos y la CPU total
+  está al 100 %.
+- HORA+: el tiempo de CPU que llevan gastado sube muy rápido.
+- %MEM: está a 0,0 y RES (la memoria que usa) es de menos de 1 MB.
+
+5. Parar un proceso con kill -STOP y reanudarlo con kill -CONT
+$ kill -STOP 6191
+$ top -p 6191,6192
+Tareas:   2 total,   0 ejecutar,   1 hibernar,   1 detener,   0 zombie
+%Cpu(s): 50,0 us,  0,0 sy,  0,0 ni, 49,9 id, ...
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   6192 pablo     20   0   17412    524    456 S 199,7   0,0  37:49.50 test1-arm
+   6191 pablo     20   0   17412    648    580 T   0,0   0,0   8:20.31 test1-arm
+
+Al proceso 6191 le he mandado la señal de parada. En top aparece con
+estado T (detenido), con 0 % de CPU y su HORA+ deja de subir. El otro
+proceso sigue igual, al 200 %. Como el proceso parado ya no usa sus 2
+núcleos, la CPU total baja al 50 % (y el otro 50 % queda libre).
+
+$ kill -CONT 6191
+$ top -p 6191,6192
+Tareas:   2 total,   0 ejecutar,   2 hibernar,   0 detener,   0 zombie
+%Cpu(s):100,0 us,  0,0 sy,  0,0 ni,  0,0 id, ...
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   6192 pablo     20   0   17412    524    456 S 200,3   0,0  38:34.25 test1-arm
+   6191 pablo     20   0   17412    648    580 S 200,0   0,0   8:42.99 test1-arm
+
+Con kill -CONT el proceso sigue donde lo había dejado: vuelve al 200 % de
+CPU y la CPU total vuelve al 100 %.
+
+6. Matar todos los procesos test1
+$ killall test1-arm
+[1]+  Terminado               ./test1-arm
+$ pgrep -a test1-arm
+$                  (no sale nada, así que no queda ninguno)
+
+7. Límite de tiempo de CPU con ulimit
+$ ulimit -a
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 31365
+max locked memory           (kbytes, -l) 1013708
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 31365
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+$ ulimit -t 5
+$ time ./test1-arm
+Terminado (killed)
+
+real    0m2,510s
+user    0m5,015s
+sys     0m0,002s
+
+¿Qué ocurre? test1 se muere solo a los 2,5 segundos ("Terminado (killed)").
+
+¿Por qué? Con ulimit -t 5 se limita el tiempo de CPU a 5 segundos. Ese
+límite es de tiempo de CPU, no de reloj, y como test1 usa 2 núcleos a la
+vez, gasta los 5 segundos de CPU en solo 2,5 segundos de reloj. Al llegar al límite, el sistema lo mata. El límite solo vale para esa terminal.
+
+
+4.2. ANÁLISIS DE PROCESOS
+
+1. Control de trabajos (Ctrl-Z, bg, fg, Ctrl-C)
+$ ./test1-arm
+^Z
+[1]+  Detenido                ./test1-arm
+$ bg
+[1]+ ./test1-arm &
+$ fg
+./test1-arm
+^C
+$ pgrep -a test1-arm
+$                  (no sale nada, así que no queda ninguno)
+
+Con Ctrl-Z el programa se para y la terminal queda libre. Con bg sigue
+ejecutándose en segundo plano. Con fg vuelve al primer plano y con Ctrl-C
+se termina. Al final no queda ninguna instancia de test1.
+
+2. test1 frente a test2
+$ ./test1-arm &
+$ ./test2-arm & top
+%Cpu(s):100,0 us,  0,0 sy,  0,0 ni,  0,0 id, ...
+MiB Mem :   7919,6 total,   5791,5 libre,   1451,3 usado,    858,9 búf/caché
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   6347 pablo     20   0   17412    648    580 S 164,5   0,0  26:06.98 test1-arm
+   6349 pablo     20   0   17412    524    456 S 153,8   0,0  26:07.61 test1-arm
+   6658 pablo     20   0 1573692   1,0g    500 R  81,1  12,9   0:09.86 test2-arm
+
+test2 es lo contrario que test1: usa mucha memoria y menos CPU.
+- VIRT (memoria reservada): unos 1,5 GB, frente a 17 MB de test1.
+- RES (memoria que usa de verdad): 1 GB, frente a menos de 1 MB de test1.
+- %MEM: 12,9 %, frente a 0 % de test1.
+- %CPU: 81 %, menos de un núcleo, mientras que cada proceso de test1 usa
+  casi 2.
+Además, la memoria usada del sistema sube a 1451 MB por culpa de test2. Y
+test2 termina solo al rato, mientras que test1 no para hasta que lo matas.
+
+3. strace -c sobre test2
+$ strace -c ./test2-arm
+0
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 93,49    0,028972        7243         4         1 munmap
+  4,36    0,001351          13       103       100 mmap
+  1,01    0,000312         312         1           execve
+  0,34    0,000105          21         5           brk
+  0,33    0,000101         101         1           readlinkat
+  0,09    0,000027          27         1         1 openat
+  0,08    0,000024          24         1           mprotect
+  0,06    0,000019          19         1           prlimit64
+  0,06    0,000019          19         1           getrandom
+  0,06    0,000019          19         1           rseq
+  0,06    0,000018          18         1           set_tid_address
+  0,06    0,000018          18         1           set_robust_list
+  0,01    0,000004           4         1         1 close
+  0,00    0,000000           0         1           write
+  0,00    0,000000           0         1           fstat
+------ ----------- ----------- --------- --------- ----------------
+100,00    0,030989         249       124       103 total
+
+(test2 terminó solo antes del minuto, así que no hizo falta Ctrl-C.)
+
+¿Qué syscall tiene más llamadas? mmap, con 103 llamadas (100 dan error).
+
+¿Qué significa? Mirando "man mmap", mmap sirve para pedir memoria al
+sistema operativo. Así que test2 se pasa el rato pidiendo memoria.
+
+¿Coincide con top? Sí, porque en top se veía que test2 gastaba mucha
+memoria (1,5 GB reservados y 1 GB en uso). Las llamadas que fallan son a
+propósito, para que el programa no deje sin memoria al ordenador.
+
+4. strace sin -c: memoria que se pide en cada llamada
+$ strace ./test2-arm
+...
+mmap(NULL, 536875008, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xe67821a3e000
+mmap(NULL, 536875008, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xe67801a3d000
+mmap(NULL, 536875008, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xe677e1a3c000
+mmap(0xffffdba63d50, 536870912, PROT_NONE, MAP_FILE, -1, 0) = -1 EBADF (Descriptor de archivo erróneo)
+mmap(0xffffdba63d50, 536870912, PROT_NONE, MAP_FILE, -1, 0) = -1 EBADF (Descriptor de archivo erróneo)
+mmap(0xffffdba63d50, 536870912, PROT_NONE, MAP_FILE, -1, 0) = -1 EBADF (Descriptor de archivo erróneo)
+...
+
+$ getconf PAGESIZE
+4096
+
+Las 3 primeras llamadas a mmap funcionan (son los 1,5 GB que se veían en
+top). Después el programa repite siempre la misma llamada, que da error,
+pero según el enunciado cuenta igual. En cada una de esas llamadas pide:
+
+  536870912 bytes (512 MB)
+
+Como cada página de memoria es de 4096 bytes:
+
+  536870912 / 4096 = 131072 páginas por llamada
+
+
+4.3. FUNCIONES
+
+1. strace -c sobre test3
+$ strace -c ./test3-arm
+^Cstrace: Process 6855 detached
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 84,54    0,556309          18     30603           write
+  6,82    0,044886         361       124           close
+  6,75    0,044436         355       125           openat
+  1,36    0,008968          72       124           clock_nanosleep
+  0,49    0,003209          25       125           fstat
+  0,02    0,000131         131         1           readlinkat
+  0,01    0,000058          11         5           brk
+  0,00    0,000016          16         1           mprotect
+  0,00    0,000010          10         1           set_tid_address
+  0,00    0,000009           9         1           rt_sigaction
+  0,00    0,000009           9         1           prlimit64
+  0,00    0,000009           9         1           getrandom
+  0,00    0,000009           9         1           rseq
+  0,00    0,000008           8         1           set_robust_list
+  0,00    0,000000           0         1           execve
+------ ----------- ----------- --------- --------- ----------------
+100,00    0,658067          21     31115           total
+
+¿Qué syscall tiene más llamadas? write, con 30603 llamadas.
+
+¿Qué significa? write sirve para escribir datos en un fichero, así que
+test3 se dedica a escribir en un fichero. Por las otras llamadas se ve que
+lo hace en bucle: abre el fichero, escribe muchas veces (write),
+lo cierra (close), espera un poco (clock_nanosleep) y vuelve a empezar.
+
+Al pulsar Ctrl-C se paró strace, pero test3 siguió ejecutándose.
+
+2. Ficheros a los que accede test3
+(en una terminal)
+$ ./test3-arm
+
+(en otra terminal)
+$ pgrep test3-arm
+7034
+$ ls -l /proc/7034/fd
+total 0
+lrwx------ 1 pablo pablo 64 oct 28 18:07 0 -> /dev/pts/0
+lrwx------ 1 pablo pablo 64 oct 28 18:07 1 -> /dev/pts/0
+lrwx------ 1 pablo pablo 64 oct 28 18:07 2 -> /dev/pts/0
+l-wx------ 1 pablo pablo 64 oct 28 18:07 3 -> /tmp/hola.txt
+
+En /proc/7034/fd está cada fichero que tiene abierto el proceso, y la
+flecha dice a cuál apunta:
+- 0, 1 y 2 (entrada, salida y errores) apuntan a /dev/pts/0, que es un
+  pseudofichero: la terminal desde la que he lanzado test3.
+- 3 apunta a /tmp/hola.txt, un fichero normal abierto solo para escribir.
+  Es el fichero donde test3 hace todos los write que se veían con strace.
+
+3. Ctrl-C frente a kill -KILL
+(en la terminal de test3)
+$ ./test3-arm
+^C^C^C                    (he pulsado Ctrl-C tres veces y no se para)
+
+(en la otra terminal)
+$ kill -KILL 7034
+
+(en la terminal de test3)
+Terminado (killed)
+
+¿Qué señales se envían? Ctrl-C le manda la señal SIGINT y kill -KILL le
+manda la señal SIGKILL.
+
+¿Por qué este comportamiento? Normalmente SIGINT termina un programa, pero
+test3 tiene en su código la línea signal(SIGINT, SIG_IGN), que hace que
+ignore esa señal. Por eso Ctrl-C no le hace nada. En cambio, SIGKILL no se
+puede ignorar: el sistema mata el proceso sí o sí, y por eso kill -KILL sí
+lo termina.

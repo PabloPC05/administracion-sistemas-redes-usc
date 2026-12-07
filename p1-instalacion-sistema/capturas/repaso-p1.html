@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P1 · Repaso rápido</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #203047; background: #f3f5f8; }
+    body { max-width: 850px; margin: auto; padding: 28px 18px 50px; line-height: 1.6; }
+    h1 { margin-bottom: 0; font-size: 2rem; }
+    h2 { margin-top: 30px; font-size: 1.35rem; }
+    p { margin-top: 8px; }
+    .intro { color: #516079; }
+    section { background: white; padding: 20px; border: 1px solid #dce2eb; border-radius: 12px; margin-top: 18px; }
+    section h2 { margin-top: 0; }
+    code { font-family: Consolas, monospace; color: #154f78; background: #edf4fa; padding: 2px 5px; border-radius: 4px; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+    th { color: #516079; font-size: .9rem; }
+    details { border-bottom: 1px solid #e3e8ee; padding: 12px 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    summary:focus-visible, button:focus-visible { outline: 3px solid #2675bd; outline-offset: 4px; }
+    details p { margin: 9px 0 0; }
+    .diagram { text-align: center; background: #edf4fa; padding: 16px; border-radius: 8px; }
+    button { background: #154f78; color: white; border: 0; padding: 9px 13px; border-radius: 7px; cursor: pointer; font: inherit; }
+    footer { font-size: .85rem; color: #516079; margin-top: 25px; }
+    @media print { body { background: white; padding: 0; } button { display: none; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>P1 · Repaso rápido</h1>
+    <p class="intro">Pablo Pardo Cotos · Comandos, conceptos y posibles preguntas del profesor.</p>
+  </header>
+  <section>
+    <h2>Los comandos, en una frase</h2>
+    <p><strong>Cliente:</strong> <code>dnsdomainname</code> y <code>df -h</code>.</p>
+    <p><strong>Servidor:</strong> primero <code>su -</code>; después los seis comandos de comprobación de abajo.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Comando</th><th>Qué hace</th><th>Qué señalar</th></tr></thead>
+      <tbody>
+        <tr><td><code>su -</code></td><td>Abre una sesión de administrador.</td><td>Pide la contraseña de root y carga su entorno.</td></tr>
+        <tr><td><code>dnsdomainname</code></td><td>Muestra el dominio.</td><td><code>pablo.pardo.cotos</code>.</td></tr>
+        <tr><td><code>df -h</code></td><td>Muestra espacio de los sistemas de archivos montados.</td><td>En el cliente, <code>/</code> y <code>/home</code> separados.</td></tr>
+        <tr><td><code>vgs</code></td><td>Muestra los grupos LVM.</td><td><code>pablo_pardo_cotos</code>: 2 PV y 6 LV.</td></tr>
+        <tr><td><code>lvs</code></td><td>Muestra los volúmenes lógicos y sus tamaños.</td><td>homevol, rootvol, swapvol, tmpvol, usrvol y varvol.</td></tr>
+        <tr><td><code>ls /dev/mapper</code></td><td>Lista los dispositivos de mapeo.</td><td>Los seis LV y cuatro mapas <code>_crypt</code>: home, root, swap y var.</td></tr>
+        <tr><td><code>free -h</code></td><td>Muestra RAM y swap.</td><td>Aproximadamente 1,9 GiB de cada una. Swap usada a cero es normal.</td></tr>
+        <tr><td><code>df -hT</code></td><td>Muestra espacio, formato y montaje.</td><td>Relacionar cada volumen con su formato y su carpeta.</td></tr>
+        <tr><td><code>reboot</code></td><td>Reinicia ordenadamente.</td><td>Permite probar de nuevo el arranque y GRUB.</td></tr>
+        <tr><td><code>poweroff</code></td><td>Apaga ordenadamente.</td><td>Esperar a que termine antes de cerrar.</td></tr>
+      </tbody>
+    </table></div>
+    <p><code>-h</code> = tamaños legibles · <code>-T</code> en <code>df</code> = tipo de sistema de archivos.</p>
+  </section>
+  <section>
+    <h2>LVM: tres niveles</h2>
+    <div class="diagram">
+      <strong>PV: aportan espacio</strong><br><code>sda3</code> + <code>sdb1</code><br>↓<br>
+      <strong>VG: bolsa común</strong><br><code>pablo_pardo_cotos</code><br>↓<br>
+      <strong>LV: divisiones de la bolsa</strong><br>rootvol · homevol · varvol · usrvol · tmpvol · swapvol
+    </div>
+    <p><strong>Partición:</strong> división de un disco. <strong>LV:</strong> división de un grupo LVM; puede ocupar varios discos.</p>
+    <p><strong>LVM organiza el espacio. El cifrado protege el contenido.</strong></p>
+  </section>
+  <section>
+    <h2>Lo que debe enseñar el servidor</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Montaje / uso</th><th>Formato</th><th>Protección</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>ext4</td><td>Contraseña</td></tr>
+        <tr><td><code>/home</code></td><td>btrfs</td><td>Otra contraseña</td></tr>
+        <tr><td><code>/var</code></td><td>XFS</td><td>Otra contraseña</td></tr>
+        <tr><td>swap</td><td>Intercambio</td><td>Clave aleatoria</td></tr>
+        <tr><td><code>/usr</code></td><td>ext4</td><td>Sin cifrado</td></tr>
+        <tr><td><code>/tmp</code></td><td>ext3</td><td>Sin cifrado</td></tr>
+        <tr><td><code>/boot</code></td><td>ext4</td><td>Sin cifrado, fuera de LVM</td></tr>
+        <tr><td><code>/boot/efi</code></td><td>vfat</td><td>Sin cifrado, fuera de LVM</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Posibles preguntas</h2>
+    <p>Intenta responder antes de desplegar. Son preguntas de preparación basadas en el guion.</p>
+    <button type="button" id="toggle" aria-expanded="false">Mostrar todas las respuestas</button>
+    <details><summary>¿Qué es el dominio?</summary><p>Parte del nombre completo de la máquina: cliente1.<strong>pablo.pardo.cotos</strong>. En esta práctica identifica tu instalación; no implica un dominio registrado en Internet.</p></details>
+    <details><summary>¿Qué es LVM?</summary><p>Un gestor que permite reunir espacio de discos o particiones y repartirlo en volúmenes lógicos.</p></details>
+    <details><summary>¿El grupo es un volumen físico?</summary><p>No. Los PV aportan espacio, el grupo VG lo reúne y los LV lo reparten.</p></details>
+    <details><summary>¿Partición y volumen lógico son lo mismo?</summary><p>No. La partición pertenece a un disco concreto; el LV pertenece a un grupo y puede ocupar espacio de varios discos.</p></details>
+    <details><summary>¿Qué significa montar un sistema de archivos?</summary><p>Hacerlo accesible en una carpeta. Por ejemplo, montar el sistema de archivos de homevol_crypt en /home.</p></details>
+    <details><summary>¿Por qué separar /home?</summary><p>Para administrar los datos personales separadamente del sistema. No sustituye una copia de seguridad.</p></details>
+    <details><summary>¿Qué significa que un volumen esté cifrado?</summary><p>Sus datos se guardan transformados y hace falta la clave para interpretarlos. Al desbloquearlo, Linux permite acceder a su contenido descifrado.</p></details>
+    <details><summary>¿Por qué cuatro volúmenes cifrados y solo tres contraseñas?</summary><p>Raíz, home y var usan contraseñas distintas. Swap utiliza automáticamente una clave aleatoria.</p></details>
+    <details><summary>¿Por qué no usar esa clave aleatoria en /home?</summary><p>Porque la clave no se conserva entre arranques y perderías el acceso a tus documentos. Swap contiene datos temporales.</p></details>
+    <details><summary>¿VFree = 0 significa que no caben más archivos?</summary><p>No. Todo el espacio del grupo está asignado a LV, pero dentro de sus sistemas de archivos puede quedar espacio libre. Eso lo muestra df.</p></details>
+    <details><summary>¿Por qué 30 GB aparecen como unos 27,94 GiB?</summary><p>GB y GiB usan unidades distintas: potencias de 1000 y de 1024, respectivamente.</p></details>
+    <details><summary>¿Por qué swap no aparece en df?</summary><p>No es un sistema de archivos montado. Se comprueba con free -h.</p></details>
+    <details><summary>¿Qué diferencia hay entre /, root y /root?</summary><p>/ es la raíz del árbol de directorios; root es el administrador; /root es su carpeta personal.</p></details>
+    <details><summary>¿Qué diferencia hay entre /boot y /boot/efi?</summary><p>/boot contiene archivos como el kernel y el initramfs. /boot/efi da acceso a la partición que contiene los ejecutables de arranque EFI.</p></details>
+    <details><summary>¿Qué protege la contraseña de GRUB?</summary><p>El acceso a las opciones restringidas del arranque. No cifra el disco ni sustituye la contraseña de sesión de Linux.</p></details>
+    <details><summary>¿Qué debe permitir o bloquear GRUB?</summary><p>Arranque normal sin contraseña de GRUB; opciones avanzadas, edición con e y consola con c requieren autenticación. Prueba desde un estado sin autenticar.</p></details>
+    <details><summary>¿Qué hacen los comandos de configuración de GRUB?</summary><p><code>grub-mkpasswd-pbkdf2</code> genera un hash de la contraseña; <code>update-grub</code> regenera la configuración; <code>grub-script-check /boot/grub/grub.cfg</code> comprueba su sintaxis. Una sintaxis correcta no sustituye probar el arranque.</p></details>
+    <details><summary>¿Qué hace --unrestricted?</summary><p>Permite ejecutar la entrada de arranque marcada sin autenticarse. En tu configuración se aplica solo a la entrada principal.</p></details>
+    <details><summary>¿Una instantánea es igual que un OVA?</summary><p>No. La instantánea depende de los archivos de la VM; un OVA es una exportación que puede importarse. Tus notas registran exportaciones verificadas, pero no una prueba de restauración.</p></details>
+    <details><summary>¿LVM protege frente a la avería de un disco?</summary><p>Agrupar discos no crea redundancia por sí solo. Esta configuración no sustituye una copia de seguridad.</p></details>
+  </section>
+  <footer>
+    Preparado a partir del <a href="../docs/extraidos/p1.txt">guion de P1</a> y las <a href="notas.md">notas de ejecución</a>.
+    Guía de estudio; no es una nueva comprobación en vivo de las máquinas.
+  </footer>
+  <script>
+    const button = document.querySelector('#toggle');
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('details').forEach(item => { item.open = open; });
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Ocultar todas las respuestas' : 'Mostrar todas las respuestas';
+    });
+  </script>
+</body>
+</html>

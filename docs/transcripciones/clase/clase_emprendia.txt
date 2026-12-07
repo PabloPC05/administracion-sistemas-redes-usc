@@ -1,0 +1,712 @@
+# clase_emprendia.m4a (idioma detectado: es, p=1.00)
+
+[00:00:00] Vamos a ver si...
+[00:01:30] Bueno
+[00:01:36] Vamos a preparar las escaleras, vamos con los apuntes
+[00:01:40] A continuación del apuntado de escaleras, tenemos el apuntado de avances en el ataque de los cintos tiros
+[00:02:10] Por entonces, comentar que tiene los interfaces de rued
+[00:02:15] El primer interfaz de cables se llamaba el tercero, el segundo de la segunda, el tercero, etc
+[00:02:30] Mientras que los interfaces ruedos se amenaban el tercero, el tercero, etc
+[00:02:43] El problema que tenía en esta momento de altura es que el orden será el número de la tarjeta, será un potencial de la abanquilla
+[00:02:54] La primera tarjeta que abancaba se abandó en el cachetero, la segunda abanquilla
+[00:03:03] Eso dependiente de las comisiones de abanquilla, puede ser que el nuevo abanquilla abanque primero ponga las tarjetas
+[00:03:10] y el siguiente abanquilla abanquilla primero
+[00:03:16] Para que haya eso, tenemos que también expandir la altura de la tarjeta
+[00:03:21] El último interfaz es el de las nombres actualmente que derivan de la comisión cargo de la tarjeta de los tentadores
+[00:03:32] Técnicamente, las tarjetas eternamente están conectadas a los PPI
+[00:03:37] Es una de los nombres de la tarjeta de los tentadores, lo que significa eternamente el PPI
+[00:03:45] La tarjeta de los tentadores PPI
+[00:03:48] Con el estado de gustes, el PPI, es lo que tenemos
+[00:03:54] Entonces, últimamente, haces que estés al cico de algunos viajaros, siempre que hay alguien que va a tener el mismo nombre
+[00:04:04] Aparte de las tarjetas físicas, hay una tarjeta de tarazón, que yo llamo la grupa NEO
+[00:04:18] que tiene esa tarjeta de tarazón de las físicas, pero todo hay tarazón
+[00:04:24] Permite comprobar un poco de la red
+[00:04:28] La gestión, los servíos, la protección, etc.
+[00:04:32] Sin decir, hay que instalar una tarjeta de tarazón
+[00:04:41] Entonces, vamos a parar por ahora
+[00:04:50] Está comenzando la siguiente parte
+[00:04:57] Entonces, tenemos nombres de tarjetas con el estado de tarazón
+[00:05:06] Bueno, necesitamos comandos y comprimeraciones para gestionar estas tarjetas
+[00:05:14] Aquí está la tarjeta de la tarjeta de los tentadores
+[00:05:18] La lista de los que usan el sistema de el rey por el día
+[00:05:23] El tentador, la verdad, está gestionada como servicio, que se llama en el working
+[00:05:32] Con el working, podemos farmacar, parar, reivindicar los estados, etc.
+[00:05:40] Como cualquier servicio de los que tienen el sistema de tarazón
+[00:05:46] La continuación, si comprimeramos interfaces
+[00:05:53] Esto se hace en ficheros de NEO WT3
+[00:05:57] Aquí se pone casi todo
+[00:05:59] Se pone, por ejemplo, las direcciones IP más que la dirección de lo alcance, etc.
+[00:06:05] La de los interfaces
+[00:06:07] Se pone en tarazón por defecto, etc.
+[00:06:11] Todos los parámetros que necesitan una tarjeta de tarazón
+[00:06:18] Se exige también un fichero con los servicios de nombres
+[00:06:24] Porque los usuarios van a trabajar tirando nombres de máquinas
+[00:06:29] Y la red, como el cabo del ordenador, es sobre el ordenador también
+[00:06:35] Pero el trabajo con direcciones intese
+[00:06:40] Al corso del ordenador, como el roboceso
+[00:06:44] Los nombres los interesan, pero quieren saber por qué es
+[00:06:49] Los tenemos páginas de traducción
+[00:06:52] Se ponen y entretén gentican, corso, y entretén son burbados
+[00:06:59] Aparte, tenemos la responsabilidad de que un ordenador
+[00:07:08] Y nos funcione como cosa normal
+[00:07:10] Que solo reciba paquetes o solo los envíe
+[00:07:15] O sea, que sea el punto final de la transmisión
+[00:07:19] O bien que sea punto intermedio
+[00:07:22] O sea, que funcione como un ordenador
+[00:07:25] En este caso, tiene que tener rachetejables de red
+[00:07:28] Y lo que deciden por un interfaz, lo pueden hacer muy bien por otro
+[00:07:32] Entonces, puede hacer eso
+[00:07:34] Es que está activando un fichero para el ordenador
+[00:07:37] De forma distinta de un ordenador
+[00:07:41] Del tipo cliente y de un ordenador
+[00:07:46] Con respecto a los nombres de ordenadores
+[00:07:50] El nombre del ordenador
+[00:07:52] Es que se guarda en el fichero del ordenador
+[00:07:59] Es un fichero con una nueva palabra
+[00:08:03] En lo que se guarda el nombre del ordenador
+[00:08:06] Que hay en el servidor o en lo que hay en el ordenador
+[00:08:10] Aparte también, el nombre del ordenador
+[00:08:14] Tiene que estar en el fichero del ordenador
+[00:08:16] Aquí podemos ponerle, aparte del nombre
+[00:08:21] Una frase de continuación en dicias de opinión
+[00:08:29] Entonces, con eso tenemos el identificador del ordenador
+[00:08:32] Un nombre de dominio
+[00:08:33] Aparte también podemos tener otras máquinas
+[00:08:39] Máquinas en que vamos a usar mucho
+[00:08:42] Por lo que en cualquier caso
+[00:08:48] Ya tenemos un nombre de dominio en la máquina
+[00:08:51] De nuestra máquina
+[00:08:53] Voy a ayudar a estos dos ficheros
+[00:08:56] Y con estos comandos podemos servir una pantalla
+[00:09:02] Os main en el día de nombre propio
+[00:09:05] El dominio concreto
+[00:09:14] Por los datos de la web
+[00:09:17] De las tarjetas y demás
+[00:09:19] Se pueden poner máquinas
+[00:09:22] Una vez con estas máquinas
+[00:09:24] Podría dar cada una de las máquinas
+[00:09:27] En el tiempo del petitin
+[00:09:29] Que el petitin tiene cada uno
+[00:09:31] Sin embargo, son bastante penosos
+[00:09:33] Y hay mucho más cómodo
+[00:09:35] Centralizar la configuración de la red que hemos servido
+[00:09:39] Y utilizar el protocolo de Http
+[00:09:41] Para gestionar todo eso
+[00:09:44] Por eso tenemos el fichero de configuración
+[00:09:47] Y el de Http en el servidor
+[00:09:51] Esto es el servidor
+[00:09:53] Los clientes simplemente arrancan
+[00:09:55] Y realizan una petición
+[00:09:57] Y el servidor desde el web
+[00:10:00] Los datos de la red que tienen que proyectar eso
+[00:10:03] Es aquí
+[00:10:06] Con programas con la máquina
+[00:10:08] Podemos, automáticamente, dar IPs y datos de red
+[00:10:12] Para todas las máquinas
+[00:10:14] Pienso de una red
+[00:10:17] Y cualquier momento
+[00:10:19] La administradora puede pedir
+[00:10:21] Una dirección IP al servidor
+[00:10:24] Como el comando de Http
+[00:10:28] Bueno, en cualquier de los dos casos
+[00:10:31] Ya tenemos configurados
+[00:10:33] Los ordenadores
+[00:10:35] Y de la red
+[00:10:37] En cualquier momento
+[00:10:39] La administradora puede visualizar
+[00:10:47] Reformación de la red
+[00:10:48] Comodificarla
+[00:10:50] En la extranjera categoría
+[00:10:51] Tenemos los comandos para ello
+[00:10:54] En el compil
+[00:10:56] Repita y cargar
+[00:10:57] Repita y cita y demás
+[00:10:59] Tenemos la máscara
+[00:11:01] Dirección que tiene por acá
+[00:11:04] Si está el teléfono está parado
+[00:11:07] Todo lo que tiene que ver con una tarjeta
+[00:11:10] En la dirección internet
+[00:11:12] Dirección de ferocción safe
+[00:11:14] En la dirección 4, etc.
+[00:11:16] Y también tenemos los comandos más recibidos
+[00:11:19] Y damos para el teléfono
+[00:11:22] Para gestionar reputas
+[00:11:26] Tenemos el comando RON
+[00:11:29] No permite ver las que ya hay
+[00:11:32] O podemos cambiar, pues
+[00:11:35] Necesitaría la tabla de reputar
+[00:11:38] En cualquier caso
+[00:11:40] Si hacemos cambios con el comando
+[00:11:42] Con fijo, con RON
+[00:11:43] Son cambios corporales
+[00:11:45] Para reputas de pie
+[00:11:47] Para ver estadísticas
+[00:11:49] Tenemos el comando en estado
+[00:11:52] Cuánto trae a cinco amigos
+[00:11:55] A cuántos paquetes se han enviado
+[00:11:57] Cuántos errores han ido
+[00:12:00] Por protocolos
+[00:12:01] Cuántos paquetes IP
+[00:12:02] Cuántos paquetes TTP
+[00:12:04] Me da de todo
+[00:12:07] Internativamente estos tres comandos
+[00:12:09] O cuatro, si contamos el IPA
+[00:12:12] O el CIFRO, o la comunidad
+[00:12:14] Tenemos el comando IP
+[00:12:16] Que es un comando más potente
+[00:12:18] Más actual
+[00:12:20] Y que tiene muchísimas opciones
+[00:12:22] Y que se puede utilizar
+[00:12:24] Para reputar a los comandos
+[00:12:26] En el comando de estado
+[00:12:28] El problema es que es un poco
+[00:12:30] Más pesado
+[00:12:31] Eso es un poco más humilde
+[00:12:32] Tenemos que poner parámetros
+[00:12:34] Para todos
+[00:12:35] Para todos lo mismo
+[00:12:36] Con la ilusidad y la intensidad
+[00:12:41] Que las tarjetas inalábricas
+[00:12:44] Tienen parámetros específicos
+[00:12:46] Que se pueden configurar
+[00:12:49] Por ejemplo, la red inalábrica
+[00:12:52] Que nos tenemos para edad
+[00:12:54] Por el nombre
+[00:12:56] Por ejemplo
+[00:12:57] El urrón
+[00:12:59] Al igual que el CT
+[00:13:01] Con un parámetro de la transmisión
+[00:13:04] Podemos fijar el canal de la transmisión
+[00:13:06] La frecuente
+[00:13:07] La potente de transmisión de la tarjeta
+[00:13:10] Etc.
+[00:13:11] Pues es sorprendida
+[00:13:17] Para estas opciones
+[00:13:18] Tenemos los comandos de tarterón
+[00:13:21] Para pesear el dinés
+[00:13:23] Y oscri
+[00:13:27] Y para despear
+[00:13:29] Y por ejemplo
+[00:13:31] Tenemos una serie
+[00:13:33] De comandos, comandos
+[00:13:35] Muy fortes
+[00:13:38] Bueno, pasamos a ver
+[00:13:40] En mitad de
+[00:13:42] Y cuando se podrán hacer el rey del hilo
+[00:13:45] Y empezando con el arranque
+[00:13:48] Podemos preparar ese hilo de red
+[00:13:51] Como el sistema CT de walking
+[00:13:58] El star
+[00:14:00] El stock
+[00:14:01] Les hago preparado para que salgan
+[00:14:03] Que se entienden del hilo
+[00:14:05] Y lo que hacemos
+[00:14:09] Llegamos que el sistema sea activado
+[00:14:12] Para que salgan en el inicio
+[00:14:14] Entonces al aplicar el ordenador
+[00:14:16] Con lo que haces con todas las tarjetas
+[00:14:18] Y en los fuertes
+[00:14:20] Desde nuevo en el país
+[00:14:22] Para que al aplicar el ordenador
+[00:14:24] Lo que vamos a hacer es
+[00:14:26] Las direcciones IP
+[00:14:28] Las direcciones de
+[00:14:30] Las tarjetas y las tarjetas
+[00:14:34] Todos han denominado
+[00:14:35] De los sabiores de nombres
+[00:14:37] Todos han relacionado
+[00:14:38] Con los nombres de máquia
+[00:14:40] Las tarjetas y las traducciones
+[00:14:42] Lo vamos a hacer absolutamente todo
+[00:14:47] Aquí tenemos por ejemplo
+[00:14:53] Dos versiones del
+[00:14:55] Pichero TT memory interface
+[00:14:59] En primer lugar hay que decirle
+[00:15:01] Para cada tarjeta
+[00:15:03] Hay que decirle que se entienden
+[00:15:05] Las tarjetas
+[00:15:07] Estamos diciéndole
+[00:15:09] La tarjeta conectada
+[00:15:11] Al bus PC y cero
+[00:15:13] Es lo 3
+[00:15:15] Que vayan con las tarjetas
+[00:15:17] O sea que se entienden las tarjetas
+[00:15:19] Y la continuación le decimos
+[00:15:21] El modo de configuración
+[00:15:23] Es estático
+[00:15:25] Si es estático, tenemos
+[00:15:27] Trabajo de los datos de acondicación
+[00:15:29] La otra opción sería que se apaguen
+[00:15:31] Trabajo de los datos
+[00:15:33] Se finan
+[00:15:35] Por inmediato
+[00:15:37] Con servidor para TTP
+[00:15:39] Pero le precutaría
+[00:15:41] Con servidor
+[00:15:43] Ya no tendríamos que ver
+[00:15:45] Por fracos de nada más
+[00:15:47] Que no procurará servidor
+[00:15:49] En el caso de que sea estático o sea manual
+[00:15:51] Lo estaría con la edición
+[00:15:53] IPN, tarjeta
+[00:15:55] La más que la me diga
+[00:15:57] De qué clase es
+[00:15:59] La tarjeta
+[00:16:01] Como nos dices sobre clase C
+[00:16:03] O sea que la red puede tener
+[00:16:05] Dos tipos de 24 máquinas
+[00:16:07] Variando el último bar
+[00:16:09] Que se me está apagando
+[00:16:11] Es menos cero estarse amado
+[00:16:13] Hablaré
+[00:16:15] Dos tipos de 25 en el que estarse amado
+[00:16:17] Para volar acá
+[00:16:19] Entonces le quedaría un 1 a 2
+[00:16:21] Dos tipos de 5 en el 4
+[00:16:23] Si pues es de más
+[00:16:25] De más que a los perros al final
+[00:16:27] De los 0, los podría tener
+[00:16:29] Hasta los 65.000 y 15.000 máquinas
+[00:16:31] Variando
+[00:16:33] Nosotros no podemos utilizar
+[00:16:35] La dirección de NERCO
+[00:16:37] Que suscritan con preparaciones
+[00:16:41] Se pone a 0
+[00:16:43] Campo de josas
+[00:16:45] Esa es la forma militar
+[00:16:47] Como van a variar
+[00:16:49] O sea
+[00:16:51] Campo de josas
+[00:16:53] Esa es la forma militar
+[00:16:55] No tenemos la dirección de fracas
+[00:16:57] Que invita
+[00:16:59] El conjunto de las máquinas en el amane
+[00:17:01] Enviando aquí
+[00:17:03] Que el mensaje está aquí
+[00:17:05] En la naturaleza de la máquina
+[00:17:07] El servicio de la práctica de P
+[00:17:09] No va a adherer
+[00:17:11] O sea
+[00:17:13] El servicio de la práctica de P
+[00:17:15] No sirve
+[00:17:17] O sea tiene aquí
+[00:17:19] Y luego finalmente
+[00:17:21] Podemos una pasadena
+[00:17:23] O más
+[00:17:25] Como mínimo
+[00:17:27] Tenemos que saber
+[00:17:29] Cómo va saliendo el exterior
+[00:17:31] A través de una pasadena
+[00:17:33] Fijaros
+[00:17:35] Que la pasadela
+[00:17:37] Está en la misma red
+[00:17:39] De la propia vegeta
+[00:17:41] Porque si no
+[00:17:43] No se podría encontrar
+[00:17:45] Ya sabemos las máquinas
+[00:17:47] Que nos tenemos en la máquina
+[00:17:49] Que están en el lado del pico
+[00:17:51] Lo que van a tener que ver
+[00:17:53] En el exterior
+[00:17:59] En cuanto a los ficheros
+[00:18:01] Raccionado con los nombres
+[00:18:05] Aquí tenemos el sex
+[00:18:09] Que permite abreviar
+[00:18:11] Los nombres de máquinas
+[00:18:13] Para los que podemos abrir
+[00:18:15] Como si pudimos abrir
+[00:18:17] Cuando hagamos una conexión
+[00:18:19] Que intentará conectarse
+[00:18:21] Con los servidores ETS
+[00:18:23] Y si no pasaría sin entidad
+[00:18:25] Intentaría conectarse con el servidor ETS
+[00:18:27] Que nos permite abreviar
+[00:18:31] Luego tenemos las máquinas productivas
+[00:18:33] Y son las que van a ser programadas
+[00:18:35] Por las empresas
+[00:18:37] De servidores e internas
+[00:18:39] Porque creamos un
+[00:18:41] Bueno, nuestro creador
+[00:18:43] En el exterior
+[00:18:45] No tenemos el servidor
+[00:18:49] También son fuertes
+[00:18:51] Las máquinas exteriores
+[00:18:53] A nuestro creador
+[00:19:01] Bueno, y adivinamos
+[00:19:03] Para las decisiones
+[00:19:05] De los programas en línea
+[00:19:07] Que son alternativos a este
+[00:19:09] No
+[00:19:11] Y adivinamos los nombres
+[00:19:23] Bueno, en cuanto a los nombres
+[00:19:25] En la propia máquina
+[00:19:27] Y hay que ponerlo en Técos
+[00:19:29] Y en Técos
+[00:19:31] Los servidores con las dos máquinas
+[00:19:33] Y el siguiente
+[00:19:35] No es solo en Técos
+[00:19:37] Perdón
+[00:19:39] Y en Técos
+[00:19:41] Va al nombre de los programas
+[00:19:43] Y en Técos
+[00:19:45] O servidor
+[00:19:49] En Técos
+[00:19:51] Aparte de la parte
+[00:19:53] Que es el nombre
+[00:19:55] El nombre de los programas
+[00:19:57] No es solo en Técos
+[00:19:59] Y también todos los programas
+[00:20:01] Que quedan
+[00:20:03] Aquí está el nombre de los programas
+[00:20:05] Es decir
+[00:20:07] El nombre de la partida
+[00:20:09] De lo cual
+[00:20:11] En Técos
+[00:20:13] Como una base de pideis locales
+[00:20:15] El servidor
+[00:20:17] Y el director
+[00:20:19] Y el pideis
+[00:20:25] Obviamente tiene que coincidir
+[00:20:27] Con algunos de los pideis
+[00:20:29] De los interfaces que son
+[00:20:33] También están definidas
+[00:20:35] Si te pasó
+[00:20:37] Que el nombre de radio
+[00:20:41] En nombre de máquina
+[00:20:43] O el nombre de Técos
+[00:20:45] Te llevo de las twefas
+[00:20:47] Y el nombre de máquina
+[00:20:49] Lo voy a dar por hoy
+[00:20:51] Y el nombre
+[00:20:53] Para la pregunta
+[00:20:55] Que es el servidor
+[00:20:57] Y ya está
+[00:21:01] Ya podemos poner aquí
+[00:21:03] aquí más máquinas para que este pijero quise más como denés en otra línea.
+[00:21:08] Para este pijero de nombres de máquinas o varias.
+[00:21:14] Si cuando quedamos en una traducción hay que una línea con ese nombre en marcha,
+[00:21:21] con la medalla directamente, la dirección de P.
+[00:21:24] Sin tener que ir afuera, algunos nos preguntaron denés.
+[00:21:28] O sea que tiene en doble utilidad poner denés en un nickname
+[00:21:32] y poner en una base, una base que ya va a ser de traducción de utilidad.
+[00:21:42] Y por el lado de los comandos, como es denés en un nickname,
+[00:21:46] que pede Willy en nombre de Joss, y en un video en el propio en marcha.
+[00:21:51] Bueno, a las fuertes también se le puede poner el nombre, pero no vamos a lo utilizar.
+[00:22:00] Entonces con esto en media ya hemos hecho todo lo necesario para haber
+[00:22:08] denotado el nombre de la máquina, denotado de DTMSI-T, denotación de las pasaderas,
+[00:22:14] denotación de denesis, activamos el servicio,
+[00:22:19] y ya está la red completamente funcionando.
+[00:22:24] En caso de un punto, la configuración es un poco distinta porque usan otras aplicaciones para la red.
+[00:22:33] Con esto usamos todo lo conocido como DTMSI-T.
+[00:22:39] Es un programa diferente, pero las aplicaciones que hacen son equivalentes.
+[00:22:44] Al final de quedarse, todos los datos que vimos en el caso de DTMSI-T
+[00:22:48] son los casos aquí, ha quedado el nombre de la interfaz,
+[00:22:53] ha quedado el nombre de la dirección de DTMSI-T, las máscaras, las pasaderas,
+[00:22:59] el español de todas las pasaderas, ha quedado el nombre de DTMSI-T,
+[00:23:08] es todo diferente, solo que usan una aplicación diferente.
+[00:23:14] Anteclamadamente, se puede llegar la configuración de red para el usuario.
+[00:23:20] El usuario no se puede, porque el usuario está funcionando por sí solo,
+[00:23:26] pero es una máquina de cliente donde usan entre los usuarios y ejecuta el interparatáfico,
+[00:23:32] puede cargar de ellos e exigenar la red, entonces hay un programa de interparatáfico de usuario,
+[00:23:40] y nada más no creemos en un programa de interparatáfico de usuario.
+[00:23:44] Por decir nada, hay un programa de interparatáfico de usuario.
+[00:23:48] Y sería el nuevo programa de interparatáfico de usuario.
+[00:23:55] Lo que hay aquí, los servidores, los servidores son los que pueden accese,
+[00:23:59] porque están trabajando sin usuarios, o sea, en remoto.
+[00:24:09] Bueno, cuanto al montar el servidor del CDP, sin remotar el servidor,
+[00:24:17] y el picheo de configuración, porque está citado también la práctica de los pasos AP,
+[00:24:23] pero básicamente es un picheo de configuración donde está todo.
+[00:24:29] Tenemos una línea para poner el domingo que quiere mortal cada máquina,
+[00:24:33] y también tenemos los servidores de nombres, que son los que ponemos en esta línea,
+[00:24:45] y luego la parte principal son las que pesan el partido.
+[00:24:51] Aquí indicamos que la red que vamos a repartir corresponde a esta subred,
+[00:25:05] una que mira la máscara para ver qué nombres de máquinas podemos tener,
+[00:25:11] en este caso es el primobase o los otros usados,
+[00:25:15] y podemos especificar en concreto cuál es la primera máquina
+[00:25:19] del banco de direcciones que vamos a hacer.
+[00:25:23] Pero el primer fiel que nos fila un eje le damos a la del 1.100,
+[00:25:29] la siguiente del 11, 12, hasta la última, en el 200.
+[00:25:35] Vamos a la dirección del placas, dependiendo en el último país
+[00:25:39] a los enos del 1.500,
+[00:25:43] bueno, una parte de los joses del 1.500,
+[00:25:47] y una pasadilla para, principalmente, el 1.500.
+[00:25:55] Esto sería todo lo que valiente que hemos editado anteriormente a mano,
+[00:25:59] y nosotros ficheros de configuración utilizaremos los ordenadores.
+[00:26:07] En principio la dirección si está en cambia,
+[00:26:09] o cómo me van a pidiendo los ordenadores, los dientes,
+[00:26:15] si se le da el 10, si el otro si es el próximo día,
+[00:26:19] ese segundo, el primer fiel, si le da el 10,
+[00:26:23] o sea, depende del orden de petición.
+[00:26:25] Si queremos pegar las direcciones y que sean fijas,
+[00:26:29] tenemos que hacer líneas, especificando,
+[00:26:35] y nos apetemos.
+[00:26:37] Entonces, cuando hacemos una petición con un diente,
+[00:26:41] ya que el diente tiene la petición,
+[00:26:43] porque se guarda el mensaje que nos envía,
+[00:26:47] y porque el diente tiene la petición,
+[00:26:51] tenemos una petición.
+[00:26:53] Las peticiones son diferentes, porque están grabadas en las tarjetas,
+[00:26:59] en la tarjeta de...
+[00:27:01] y los dientes tienen que tener los cadés,
+[00:27:07] poner que la configuración sea...
+[00:27:17] Y una vez que esté en el ordenador funcionando,
+[00:27:21] el administrador puede cambiar cosas,
+[00:27:25] si yo estaba sobre el problema,
+[00:27:27] como estos comandos,
+[00:27:29] que son temporalizos.
+[00:27:33] En el Confit,
+[00:27:35] que permite visualizar,
+[00:27:37] comiendo a cambiar
+[00:27:39] las direcciones IP,
+[00:27:41] todos lo hacemos con las direcciones de los interfaces,
+[00:27:45] con las direcciones IP,
+[00:27:47] o, digamos, interné,
+[00:27:49] desde el local, la máscara,
+[00:27:51] por el diente,
+[00:27:53] y por las discusiones.
+[00:27:55] Este app me indica que el interfaz se activa,
+[00:28:01] pero, bueno, podría estar en el ordenador,
+[00:28:05] podría estar con la pregunta más,
+[00:28:07] pero podría estar o al cambio escomentado.
+[00:28:09] Si está manejando tres visiones,
+[00:28:13] tiene que aparecer también un gran vídeo.
+[00:28:17] Aparte de la vídeo de atrás,
+[00:28:19] para el vídeo de los agentes que les ven en el primer vídeo,
+[00:28:23] también están mis búsquedas,
+[00:28:27] el tamaño de los paquetes,
+[00:28:31] y métrica 1,
+[00:28:33] que hay que haber usado para abrir los paquetes.
+[00:28:41] Cuanta como...
+[00:28:43] cuando se cuente las rotas,
+[00:28:45] pasar por un lado de cada vez,
+[00:28:47] cuanta como...
+[00:28:49] en dos de los paquetes que los recibidos
+[00:28:53] se meten en el exterior,
+[00:28:55] los recibidos se meten en el exterior,
+[00:28:57] con los que se ponen en los paquetes de los recibidos bien,
+[00:28:59] en robres, en los recibidos bien.
+[00:29:01] Y mi acumulado de vais,
+[00:29:05] es que es la rativa.
+[00:29:07] Cuando el paquete es un de los paquetes
+[00:29:09] que los recibidos es la rativa,
+[00:29:11] y me sobra de vais,
+[00:29:13] los recibidos son los recibidos.
+[00:29:19] Aparte podemos configurar
+[00:29:21] este comando super fácil de utilitar,
+[00:29:25] si queremos utilitarlo directamente,
+[00:29:27] y si tuvimos una cosa especial,
+[00:29:29] y le haríamos con FIF,
+[00:29:31] nombre de interfaz,
+[00:29:33] la dirección IP,
+[00:29:35] que es la de esta dirección.
+[00:29:37] Si queremos especificar una máscara,
+[00:29:39] que no sería necesario,
+[00:29:41] le pondríamos...
+[00:29:43] el que vais,
+[00:29:45] son los que se permite variar
+[00:29:47] en la red,
+[00:29:49] en el 1, 2, 3,
+[00:29:51] para los máquinas localizadas
+[00:29:53] que están...
+[00:29:55] en esta red.
+[00:29:57] Ha habido acabado siempre el siguiente,
+[00:29:59] pero lo que podían tener sin falta de un,
+[00:30:01] y de todos,
+[00:30:03] es que...
+[00:30:05] Tendría que tomar catch,
+[00:30:07] para cambiar los mensajes
+[00:30:09] en el presente,
+[00:30:11] y tampoco sería necesario,
+[00:30:13] por ejemplo,
+[00:30:15] por ejemplo,
+[00:30:17] y tampoco sería necesario
+[00:30:19] para el interfaz
+[00:30:21] y para la dirección.
+[00:30:25] Una parte,
+[00:30:27] como comenté antes,
+[00:30:29] permite
+[00:30:31] cambiar las más grandes cosas
+[00:30:33] más,
+[00:30:35] por ejemplo,
+[00:30:37] la dirección,
+[00:30:39] está acabada perfecta,
+[00:30:41] se le puede cambiar,
+[00:30:43] pasa que sólo es una medida
+[00:30:45] donde...
+[00:30:47] el ordenado se ha entendido,
+[00:30:49] no volvería a cogerla,
+[00:30:51] generalmente no pudiera cogerla
+[00:30:53] en esta red.
+[00:30:55] Y en principio,
+[00:30:57] sobre todo el principio,
+[00:30:59] los paquetes destinados a él,
+[00:31:01] los paquetes destinados a esta dirección,
+[00:31:03] le puede recubrir paquetes
+[00:31:05] de poder paquetes,
+[00:31:07] aunque los han destinados a él,
+[00:31:09] pero no lo tienen.
+[00:31:15] Puede poner funcional
+[00:31:17] de direcciones,
+[00:31:19] para que el funcionamiento
+[00:31:21] detallado de la tarjeta.
+[00:31:25] Un comando reducido solamente
+[00:31:27] para activar y se activa,
+[00:31:29] que se le da,
+[00:31:31] y son necesitas,
+[00:31:33] y para meternos de la tarjeta,
+[00:31:35] que no son generales,
+[00:31:37] sino que son específicos
+[00:31:39] de tarjeta sin análamo,
+[00:31:41] con el ordenado de la tarjeta metase,
+[00:31:43] de la primera intervención,
+[00:31:45] de la intervención,
+[00:31:47] y de meternos con fin.
+[00:31:57] Que pueda,
+[00:31:59] y entre con fin,
+[00:32:01] de duración nacional.
+[00:32:07] Y cuando las rutas
+[00:32:09] tenemos el comando ROG,
+[00:32:15] y me muestran las rutas
+[00:32:17] que tengo
+[00:32:19] que tengo ordenado
+[00:32:21] el comando,
+[00:32:25] no podemos formar todo el nombre,
+[00:32:27] como formar todo el médico,
+[00:32:29] formar todo el nombre,
+[00:32:31] o sea, alguna vez tiene nombre,
+[00:32:33] todo el lado de aquí,
+[00:32:35] el número,
+[00:32:37] y también de adecuador.
+[00:32:39] El comando numérico sería todo un médico.
+[00:32:41] Incluso adecuador,
+[00:32:43] o sea, alguna vez,
+[00:32:45] en el criterio de la cero,
+[00:32:47] sería todo el médico.
+[00:32:49] Lo que es posible.
+[00:32:59] El formando máximo
+[00:33:01] puede ser el destino,
+[00:33:03] o sea, el pasadena.
+[00:33:05] De adecuador y conectado,
+[00:33:07] que no tiene pasadena,
+[00:33:09] porque tiene un interfaz
+[00:33:11] definido
+[00:33:13] en esta red.
+[00:33:15] Las que son redes exteriores,
+[00:33:17] necesitan
+[00:33:19] tal vez tener una pasadena.
+[00:33:23] Bueno, la red se especifica,
+[00:33:25] no solo con
+[00:33:27] la edición estar de verdad genérica,
+[00:33:29] sino que en general,
+[00:33:31] los hay que ver
+[00:33:33] que hay dos redes
+[00:33:35] directamente conectadas
+[00:33:37] y hay dos redes exteriores.
+[00:33:43] Como esto,
+[00:33:45] tenemos que
+[00:33:49] repasar un poco.
+[00:34:01] Si tenemos un switch,
+[00:34:03] este switch,
+[00:34:05] de filo male,
+[00:34:09] que puede ser la vía propia,
+[00:34:11] por ejemplo,
+[00:34:13] de aquí con 22,
+[00:34:15] y 32,
+[00:34:17] son filos,
+[00:34:19] filos,
+[00:34:21] bueno, en este caso,
+[00:34:23] es de aquí con tanto de vale.
+[00:34:31] Y todas las máquinas conectadas
+[00:34:35] con el switch,
+[00:34:39] tienen dirección y se van a usar.
+[00:34:45] Para la programía,
+[00:34:47] 22,
+[00:34:49] 22,
+[00:34:51] pero
+[00:34:53] cualquier problema.
+[00:34:55] 12,
+[00:34:57] con ramaje de señas,
+[00:34:59] y 12,
+[00:35:01] con 28,
+[00:35:03] 23,
+[00:35:05] y hay una pasadena,
+[00:35:07] que es la cinturonción de los intensos,
+[00:35:09] pero pasadena.
+[00:35:17] 22,
+[00:35:21] con el postado de esto,
+[00:35:23] sería mi propia red.
+[00:35:29] Dime,
+[00:35:35] como era mi amor,
+[00:35:37] no tengo que atravesar
+[00:35:39] ninguna pasadena.
+[00:35:41] Simplemente,
+[00:35:43] un mensaje del switch,
+[00:35:45] el switch de la red,
+[00:35:47] a la máquina que sea.
+[00:35:49] Para comentarme al exterior,
+[00:35:51] dímitamente en máquina sin esta red,
+[00:35:53] que funciona como pasadena,
+[00:35:55] que es conectada por un lado
+[00:35:57] y por el otro, a otro sitio.
+[00:35:59] Voy a revisar varios frutos,
+[00:36:01] porque si ya,
+[00:36:03] en el final, llega una red destina.
+[00:36:17] Bueno, pues,
+[00:36:21] en este caso,
+[00:36:23] voy a revisar la red
+[00:36:25] en los 72, 26, 0, 0.
+[00:36:47] Bueno, en nuestro caso,
+[00:36:49] en esta máquina,
+[00:36:51] en la máquina que tiene la cinturonción,
+[00:36:53] que está conectada por red,
+[00:36:55] es por aquí.
+[00:36:59] El día 8 de la segunda,
+[00:37:01] en la segunda sonicio,
+[00:37:03] vamos a ver cómo es bien.
+[00:37:05] El dedo luego,
+[00:37:07] viene luego.
+[00:37:13] Este es el dedo,
+[00:37:15] lo que es lo que es lo que es el dedo,
+[00:37:17] lo que es lo que es el dedo,
+[00:37:19] y en esta máquina,
+[00:37:21] es por aquí.
+[00:37:23] Ya lo quería.
+[00:37:25] Ya digas otra vez
+[00:37:27] que,
+[00:37:29] para lo cual,
+[00:37:31] para tener que ir hasta la otra red,
+[00:37:33] dan poco
+[00:37:35] sin necesidad
+[00:37:37] de pasadena.
+[00:37:49] Y lo que es la cinturonción
+[00:37:51] de la red,
+[00:37:53] la cintura de la cintura.
+[00:37:59] Díntere lo que es el dedo.
+[00:38:05] Díntere lo que es la cinturonción.
+[00:38:15] Vamos a colgar el dedo,
+[00:38:17] Tiene 0,20, pero claro, pero bueno, en esta otra rima hay otro switch, por lo que es que es un switch, hay una máquina que va a ser la que es el largo de la rima
+[00:38:37] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es la que es el largo de la rima
+[00:38:55] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:39:11] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:39:33] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:39:51] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:40:07] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:40:25] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:40:45] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:41:05] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:41:25] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:41:43] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:41:59] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:42:15] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:42:35] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:42:55] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:43:11] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:43:23] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:43:39] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:43:55] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:44:11] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:44:27] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:44:43] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:45:01] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:45:17] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser la que es el largo de la rima
+[00:45:33] Tiene 1,20, pero bueno, en esta rima hay una máquina que va a ser el largo de la rima

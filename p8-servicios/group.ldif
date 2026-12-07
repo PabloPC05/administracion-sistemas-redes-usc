@@ -1,0 +1,6 @@
+# Definimos el grupo empleados
+dn: cn=empleados,ou=groups,dc=pablo,dc=pardo,dc=cotos
+objectClass: top
+objectClass: posixGroup
+cn: empleados
+gidNumber: 2000

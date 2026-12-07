@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2 · Chuleta de entrega</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui,sans-serif;color:#17263a;background:#f3f6fa;margin:0;padding:24px}main{max-width:1000px;margin:auto}h1{margin:0;font-size:27px}h2{font-size:18px;margin:24px 0 8px}p{margin:8px 0;color:#4b5c70}table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:8px 12px;border-bottom:1px solid #e4eaf1;vertical-align:top}th{background:#dfeaf5}code{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small{color:#52647a}.note{border-left:4px solid #2874ad;padding:8px 12px;background:#e5eff9} @media(max-width:600px){body{padding:12px}td,th{padding:7px}code{font-size:12px}}@media print{body{background:white;padding:0;font-size:11px}code{font-size:10px}h2{margin-top:16px}td,th{padding:4px 8px}tr{break-inside:avoid}}
+</style>
+<main>
+<h1>P2 · Chuleta de entrega</h1>
+<p>Qué mostrar y qué significa cada comando. Servidor + clon <b>cliente1-p2</b>.</p>
+<h2>1. Desde Windows → servidor</h2>
+<table><tr><th>Comando</th><th>Para qué sirve</th></tr>
+<tr><td><code>sftp -P 3333 pablo@localhost</code></td><td>Abre la transferencia de archivos al servidor.</td></tr>
+<tr><td><code>put comandos-dpkg.txt</code></td><td>Dentro de SFTP: copia el TXT desde la carpeta local actual al servidor.</td></tr>
+<tr><td><code>bye</code></td><td>Cierra SFTP.</td></tr>
+<tr><td><code>ssh -p 3333 pablo@localhost</code></td><td>Abre una terminal remota del servidor. Cliente: puerto <b>2222</b>.</td></tr>
+<tr><td><code>cat /home/pablo/comandos-dpkg.txt</code></td><td>Muestra el registro de comandos DPKG.</td></tr>
+<tr><td><code>su -</code><br><code>vgs</code></td><td>Pasa a root; muestra los grupos de volúmenes LVM.</td></tr>
+</table>
+<h2>2. DPKG · Saber explicar el TXT</h2>
+<p><small>Mostrar el registro; no es necesario repetir la instalación y purga para leerlo.</small></p>
+<table><tr><th>Comando</th><th>Qué hace</th></tr>
+<tr><td><code>dpkg -l 'b*s'</code></td><td>Lista paquetes conocidos cuyo nombre empieza por b y termina en s.</td></tr>
+<tr><td><code>dpkg -S /usr/bin/yes</code></td><td>Busca qué paquete contiene ese archivo: coreutils.</td></tr>
+<tr><td><code>dpkg-reconfigure tzdata</code></td><td>Reconfigura la zona horaria.</td></tr>
+<tr><td><code>dpkg -i why3_1.8.0-2+b1_amd64.deb</code></td><td>Instala un DEB local; no descarga las dependencias que falten.</td></tr>
+<tr><td><code>dpkg -l why3</code></td><td>Muestra estado y versión: <b>iU</b> desempaquetado; <b>ii</b> instalado y configurado.</td></tr>
+<tr><td><code>dpkg -s why3</code></td><td>Muestra detalles y dependencias del paquete.</td></tr>
+<tr><td><code>dpkg -L why3</code></td><td>Lista sus archivos. <b>-L</b> lista; <b>-S</b> busca dueño; <b>-s</b> muestra estado.</td></tr>
+<tr><td><code>dpkg --purge why3</code></td><td>Elimina el paquete y su configuración gestionada por DPKG.</td></tr>
+</table>
+<h2>3. Cliente · Comandos de la demostración</h2>
+<table><tr><th>Comando</th><th>Qué comprobar</th></tr>
+<tr><td><code>dnsdomainname</code></td><td>Dominio: <b>pablo.pardo.cotos</b>.</td></tr>
+<tr><td><code>systemctl status xdm</code></td><td>Gestor de acceso gráfico: <b>active (running)</b>. Q sale de la vista.</td></tr>
+<tr><td><code>whereis firefox<br>whereis ncftp<br>whereis gnuchess<br>whereis xsnow<br>whereis deadbeef</code></td><td>Localiza ejecutables, manuales y fuentes.<br>GNU Chess: <b>/usr/local/bin/gnuchess</b>.<br>Los demás ejecutables: <b>/usr/bin/</b>.</td></tr>
+<tr><td><code>xsnow -v</code></td><td>Versión del programa: <b>3.8.5</b>.</td></tr>
+<tr><td><code>ldd /usr/bin/xsnow</code></td><td>Bibliotecas dinámicas: ninguna debe indicar <b>not found</b>.</td></tr>
+<tr><td><code>apt-cache policy</code></td><td>Repositorios y prioridades: debe aparecer <b>deb-multimedia.org</b>.</td></tr>
+<tr><td><code>ls /root<br>ls /home/pablo<br>ls /home/pablo/Descargas</code></td><td>Mostrar, como root, fuentes y DEB de ncftp; RPM y DEB de xsnow; tar.gz y carpeta de gnuchess.</td></tr>
+<tr><td><code>xsnow</code></td><td>Ejecuta la nieve <b>desde una terminal del escritorio de Pablo</b>.</td></tr>
+</table>
+<h2>4. Cómo lo instalamos · Repaso rápido</h2>
+<table><tr><th>Comando / patrón</th><th>Significado</th></tr>
+<tr><td><code>apt-get update / apt-get upgrade</code></td><td>El primero actualiza índices; el segundo actualiza paquetes instalados.</td></tr>
+<tr><td><code>apt-cache search nombre</code></td><td>Busca paquetes por nombre o descripción.</td></tr>
+<tr><td><code>apt-get install paquete</code></td><td>Instala el paquete y sus dependencias.</td></tr>
+<tr><td><code>apt-get -f install</code></td><td>Intenta reparar dependencias rotas.</td></tr>
+<tr><td><code>apt-get source --compile ncftp</code></td><td>Descarga fuentes y construye paquetes DEB.</td></tr>
+<tr><td><code>apt-get build-dep ncftp</code></td><td>Instala dependencias para compilar. También se usó con gnuchess.</td></tr>
+<tr><td><code>alien --to-deb archivo.rpm</code></td><td>Convierte RPM en DEB; después se instala con <code>dpkg -i</code>.</td></tr>
+<tr><td><code>tar -xzf gnuchess-6.2.9.tar.gz</code></td><td>Descomprime y extrae las fuentes.</td></tr>
+<tr><td><code>./configure → make → make install</code></td><td>Dentro de las fuentes: prepara → compila → instala.</td></tr>
+<tr><td><code>which gnuchess</code></td><td>Indica qué ejecutable encuentra la terminal en su PATH.</td></tr>
+<tr><td><code>lsb_release -a</code></td><td>Identifica Debian 13, trixie.</td></tr>
+<tr><td><code>nano /etc/apt/sources.list</code></td><td>Edita los repositorios de APT.</td></tr>
+<tr><td><code>wget URL</code></td><td>Descarga un archivo; se usó para el paquete de claves multimedia.</td></tr>
+<tr><td><code>systemctl start xdm</code></td><td>Inicia el gestor gráfico ahora.</td></tr>
+<tr><td><code>systemctl set-default multi-user.target</code></td><td>Configura el próximo arranque en modo texto; no cierra el escritorio actual.</td></tr>
+<tr><td><code>systemctl get-default</code></td><td>Comprueba el modo de arranque configurado.</td></tr>
+</table>
+<p class="note"><b>Recuerda:</b> XDM es <code>static</code> en tu instalación: no tiene sección [Install] para el mecanismo habitual de enable/disable. Por eso usamos el modo de arranque en texto. Conserva el clon y todos los archivos hasta la corrección.</p>
+<p><small>Los comandos de instalación son un repaso: no hace falta repetirlos durante la demostración. Un nuevo upgrade puede sustituir el xsnow convertido por el de Debian.</small></p>
+</main>
+</html>

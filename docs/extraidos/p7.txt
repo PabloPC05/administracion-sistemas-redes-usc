@@ -1,0 +1,222 @@
+7. Pr´ acticas de gesti´ on de redes
+Entrega:Se deber´ an mostrar el funcionamiento de las pr´ acticas tal como se
+indica en los v´ ıdeos de ejemplo.
+Esquema de la red
+En nuestra nueva empresa disponemos de un servidor Linux que proporciona
+servicios a dos redes, LAN10 y LAN20, como se muestra en el diagrama adjunto.
+A su vez, una de las m´ aquinas de la LAN sirve de pasarela cara Internet. El
+servidor proporciona servicio de DHCP a las m´ aquinas de la LAN20.
+Sun
+Internet
+Nota: dependiendo de la version de Linux
+enp0s3 y enp0s8 pueden tener otros nombres
+enp0s3: DHCP
+LAN10: 192.168.10.0/24 LAN20: 192.168.20.0/24
+Cliente1 Cliente2
+Pasarela
+Servidor
+enp0s3: DHCP
+enp0s8:192.168.10.2
+enp0s3: 192.168.10.3enp0s8: 192.168.20.3
+Configuraci´ on de virtualbox
+Para realizar esta pr´ actica necesitaremos cuatro m´ aquinas con la configuraci´ on
+de red indicada en la figura. Crearemos todas las m´ aquinas usando como base la
+imagen decliente1. Pasos a realizar en virtualbox:
+1. En la configuraci´ on delservidorque hemos estado usando hasta ahora
+vamos aGeneraly le cambiamos el nombre aservidor antiguo.
+2. Clonamos tres veces elcliente1con nombrescliente2,pasarelayservidor,
+indicandoGenerate new MAC addresses for all network adapters(si
+queremos ahorrar algo de espacio podemos usar la opci´ on deLinked clone).
+3. En lapasarelavamos a la configuraci´ on de la m´ aquina y aNetwork.
+EnAdapter1desplegamosAdvancedy enMAC Addressle cambiamos la
+direcci´ on a 00:01:01:01:01:01 (un byte a 00 y cinco a 01). Aunque la direcci´ on
+que ten´ ıa era v´ alida, era dif´ ıcil de recordar.
+1
+Desplegamos el apartadoPort forwardinge incluimos la regla:
+Name Protocol Host IP Host Port Guest IP Guest Port
+guestssh2 TCP 127.0.0.1 4444 22
+EnAdapter2desplegamosAttached toy seleccionamosInternal Network
+y le damos de nombrelan10. EnMAC Addressponemos 00:02:02:02:02:02
+(un byte a 00 y cinco a 02).
+4. En elservidorvamos a la configuraci´ on de la m´ aquina y enAdapter1
+desplegamosAttached toy seleccionamosInternal Networky le damos
+de nombrelan10. EnMAC Addressponemos 00:03:03:03:03:03.
+EnAdapter2desplegamosAttached toy seleccionamosInternal Network
+y le damos de nombrelan20. EnMAC Addressponemos 00:04:04:04:04:04.
+5. En elcliente1vamos a la configuraci´ on de la m´ aquina y enAdapter1des-
+plegamosAttached toy seleccionamosInternal Networky le damos de
+nombrelan20. EnMAC Addressponemos 00:05:05:05:05:05.
+6. En elcliente2vamos a la configuraci´ on de la m´ aquina y enAdapter1des-
+plegamosAttached toy seleccionamosInternal Networky le damos de
+nombrelan20. EnMAC Addressponemos 00:06:06:06:06:06.
+NOTA: Si tenemos poca memoria RAM en el PC, podemos bajar la RAM de
+las m´ aquinas virtuales a 1 GB, con las m´ aquinas apagadas en Virtualbox.
+NOTA: Los comandosifconfigyroutese encuentran en el paquetenet-tools.
+Ajustes
+Arranca las m´ aquinas y obt´ en con el comandoifconfig -ael nombre de
+los interfaces de red. Este nombre ser´ a utilizado para gestionar los interfaces.
+Con esta distribuci´ on normalmente tienen los nombresenp0s3yenp0s8.
+En las m´ aquinaspasarela,servidorycliente2edita los ficheros/etc/hosts
+y/etc/hostnamepara cambiar donde aparezca la palabra cliente1 porpa-
+sarela,servidorycliente2, respectivamente.
+Reinicia las cuatro m´ aquinas.
+7.1. Configuraci´ on de pasarela (2 puntos)
+1. Esta m´ aquina presenta dos interfaces de red, de los cuales el conectado a
+Internet ya deber´ ıa estar configurado mediante el servicio DHCP de virtual-
+box (10.0.2.15), incluyendo la pasarela por defecto de la m´ aquina (10.0.2.2).
+Compru´ ebalo respectivamente con los comandosifconfig -ayroute -n.
+2
+Para el interfaz conectado a la LAN10, edita el fichero de configuraci´ on
+de red de la pasarela,/etc/network/interfaces, y configura de forma
+manual los datos est´ aticos: IP, m´ ascara, direcci´ on de red y direcci´ on de
+broadcast de acuerdo con la figura anterior. Este interface no tiene pasarela
+por defecto, puesto que solo hay que poner una pasarela por m´ aquina y el
+otro interface ya tiene una. Incluye tambi´ en en este fichero una ruta hacia
+la red de los clientes:
+address (deducir los valores de la figura inicial)
+netmask
+network
+broadcast
+up route add -net 192.168.20.0/24 gw 192.168.10.3
+2. Para queservidorpueda acceder a Internet a trav´ es depasarelaes necesa-
+rio activar el IP forwarding enpasarela. Para hacerlo de forma permanente,
+activar en el fichero/etc/sysctl.d/99-custom.confdepasarelala carac-
+ter´ ısticanet.ipv4.ipforward.
+3. Instala el paquete de cortafuegos y filtros:$apt-get install iptables
+Para queservidorpueda acceder a Internet la m´ aquinapasarelale tiene
+hacer traducci´ on de direcciones (NAT): los paquetes con origenservidor(y
+por tanto, con direcci´ on privada192.168.10.2) cambian esta IP por la IP
+“v´ alida” depasarela. El comando para hacer esto enpasarelaes:
+$ iptables -t nat -A POSTROUTING -s 192.168.10.0/24 \
+! -d 192.168.10.0/24 -j MASQUERADE
+Es decir, “enmascara” (cambia la IP origen por la IP v´ alida de pasarela)
+los paquetes que vengan de la red192.168.10.0/24y que no tengan como
+destino esa misma red.
+De igual forma, para que los clientes puedan acceder a Internet:
+$ iptables -t nat -A POSTROUTING -s 192.168.20.0/24 \
+! -d 192.168.10.0/24 -j MASQUERADE
+Es decir, “enmascara” (cambia la IP origen por la IP v´ alida de pasarela)
+los paquetes que lleguen a pasarela desde la red192.168.20.0/24y que
+no tengan como destino la red LAN10 (es decir, que vayan hacia Internet).
+Comprueba coniptables-saveo coniptables -L -t natlas reglas in-
+troducidas.
+4. Para hacer la configuraci´ on de traducci´ on de direcciones permanente, instala
+el siguiente paquete:
+3
+$ apt-get install iptables-persistent
+Si posteriormente se modifican lasiptablesdebemos reconfigurar el paquete
+para que se haga permanente la nueva configuraci´ on:dpkg-reconfigure
+iptables-persistent.
+5. Reinicia la pasarela
+6. Comprueba que la configuraci´ on es correcta:
+Comprueba las direcciones IP con el correspondiente comando.
+Comprueba las rutas con el correspondiente comando. Si sale la red
+169.254.0.0 (direcci´ on de enlace-local), ignorarla puesto que es de uso
+interno de virtualbox en windows.
+Comprueba el fichero/proc/sys/net/ipv4/ip forward.
+Comprueba la traducci´ on de direcciones:
+$ iptables -L -t nat
+Comprueba que hay servidores de DNS en el fichero/etc/resolv.conf.
+Comprueba que se puede acceder a Internet, por ejemplo, ejecutando
+wget http://www.usc.esoapt-get update.
+7.Entrega: V´ ease el ´ ultimo apartado.
+7.2. Configuraci´ on del servidor (2 puntos)
+1. En el fichero/etc/network/interfacesdel servidor elimina las l´ ıneas
+allow-hotplugydhcpe incluye las dos interfaces con las direcciones IPs
+est´ aticas de la m´ aquina.
+En el interfaz que conecta con la pasarela ha de fijarse IP, m´ ascara, direcci´ on
+de red, direcci´ on de broadcast ygateway. Tened en cuenta que la direcci´ on
+de la gateway es la direcci´ on del interfaz de la m´ aquina con la que se conecta,
+no de la propia m´ aquina.
+En el interfaz que conecta con la red interna (LAN20) ha de fijarse IP,
+m´ ascara, direcci´ on de red y direcci´ on de broadcast. Este interface no tiene
+direcci´ on degateway, pues solo se pone una ruta por defecto por m´ aquina.
+2. Activa el IP forwarding.
+3. Reinicia el servidor.
+4. Comprueba direcciones IP, ruta por defecto e IP forwarding.
+4
+5. Comprueba el fichero del servicio de nombres comparando su contenido con
+el que hay en la pasarela. Modif´ ıcalo si es diferente.
+6. Comprueba que la conexi´ on a la pasarela funciona mediante unpinga los
+dos interfaces de la pasarela.
+7. Comprueba la conexi´ on conwget http://www.usc.esoapt-get update.
+8. Prueba unssha la IP del host (ordenador del PC o port´ atil). En el port´ atil
+debe estar instalado el paqueteopenssh-server.
+9.Entrega: V´ ease el ´ ultimo apartado.
+7.3. Configuraci´ on de los clientes mediante comandos (2
+puntos)
+En este apartado las configuraciones que vamos a realizar son temporales, es
+decir, se borran cuando se reinicia la m´ aquina. Por tanto, guardar los comandos en
+un fichero en la correspondiente m´ aquina, para poder recuperarlos r´ apidamente.
+1. Configura la IP de los clientes con el comandoifconfig. Para ello asignarles
+una direcci´ on IP de acuerdo con la red a la que pertenecen.
+2. Configura la ruta por defecto con el comandoroute.
+3. Comprueba que el servicio de nombres del fichero/etc/resolv.confes
+correcto, comparando con el que se encuentra en el servidor o la pasarela.
+4. Configura el IP forwarding (realmente los clientes no lo necesitan, pero lo
+haremos como ejercicio):
+$ echo 1 > /proc/sys/net/ipv4/ip_forward
+5. Haz las comprobaciones pertinentes y aseg´ urate que los clientes pueden
+conectarse a Internet.
+6.Entrega: V´ ease el ´ ultimo apartado.
+7.4. Configuraci´ on del servidor de DHCP (3 puntos)
+1. En la m´ aquina servidor instala el servidor de DHCP, disponible en el pa-
+queteisc-dhcp-servery en los clientesisc-dhcp-client. Ignorar si el
+servicio da error al iniciar.
+5
+2. Configura el servidor de DHCP para que los sistemas en la red LAN20
+puedan obtener su configuraci´ on de red del servidor.
+Para ello, en/etc/default/isc-dhcp-serverindica el interfaz que co-
+necta con la LAN20. Considera solo IPv4, si hay alguna l´ ınea de IPv6
+com´ entala.
+3. En/etc/dhcp/dhcpd.confponemos nuestro nombre de dominio de red
+(nombre.apellido1.apellido2), los servidores DNS (podemos poner to-
+dos, pero con que uno funcione es suficiente):
+Proveedor Nameserver
+Virtualbox Consultar el fichero/etc/resolv.confde pasarela
+USC 193.144.75.9, 193.144.75.12
+Google 8.8.8.8, 8.8.4.4 (da problemas dentro de la USC)
+(OJO, la red inal´ ambrica de la USC filtra los DNS externos)
+En este fichero a˜ nadimos una subnet definida por la direcci´ on de red y la
+m´ ascara (obt´ en los datos a partir de la figura) y proporcione el rango de
+IPs (192.168.20.4 192.168.20.199), direcci´ on de broadcast y gateway
+defecto (corresponde a la l´ ınea routers).
+4. Adicionalmente, configura el servidor de DHCP para que la m´ aquinaclien-
+te1obtenga siempre la misma IP192.168.20.200(el resto de sistemas de
+la LAN20, es decir,cliente2, deben seguir obteniendo una IP din´ amica). El
+servidor detecta al cliente1 a trav´ es de su direcci´ on Ethernet (busca cu´ al es
+con el comandoifconfigenp0s3en cliente1).
+5. Reinicia el servicio de DHCP con:systemctl restart isc-dhcp-server.
+F´ ıjate en que no d´ e error (en caso de error, mira los ficheros de log, inclu-
+yendo el fichero/var/log/syslog).
+6. Haz que los clientes obtengan los datos de red condhclientenp0s3. Para
+quitar la IP y la ruta previa podemos teclearifconfigenp0s30.
+7. Comprueba que la red de los clientes est´ a correctamente configurada, que
+se puede hacer ping entre el servidor y los clientes y que los clientes pueden
+acceder a Internet.
+8. Verifica en los clientes que el fichero/etc/network/interfacestiene la
+configuraci´ on por DHCP (si no tocamos nada deber´ ıa ser as´ ı). Reinicia los
+clientes y comprueba.
+9.Entrega: V´ ease el ´ ultimo apartado.
+6
+7.5. Configuraci´ on de nombres (1 punto)
+1. Para terminar, modifica los ficheros en las cuatro m´ aquinas para poder re-
+ferirnos aservidor,pasarelaycliente1usando nombres en lugar de IPs (por
+ejemplo,ping pasarela.nombre.apellido1.apellido2oping servidor).
+2. Reinicia las cuatro m´ aquinas (losclientessiempre despu´ es delservidorpara
+que puedan obtener su IP) y comprueba que todo funciona correctamente.
+3.Entrega: Mostrar lo siguiente:
+Desde nuestro PC, conectarse a la m´ aquina pasarela conssh -p 4444
+usuario virtual@localhost, pasar a administrador consu -y teclear los
+comandosifconfig -a,route -n,cat /proc/sys/net/ipv4/ip forward,
+iptables-save,dnsdomainname,cat /etc/resolv.confy traer una p´ agi-
+na web conwget www.usc.es.
+Conectarse desde la pasarela al servidor conssh usuario virtual@servidor
+y traer una p´ agina web. Desde el servidor conectarse a la m´ aquina clien-
+te1 conssh usuario virtual@cliente1.nombre.apellido1.apellido2
+y traer una p´ agina web. Lo mismo al cliente2 a trav´ es de la IP 192.168.20.4
+(si no es esta IP, obtenerla en la consola de cliente2).
+Para probar DHCP, en la consola de cliente1 devirtualboxteclear:ifconfig
+enp0s3 0,ifconfig enp0s3,dhclient enp0s3,ifconfig enp0s3ywget
+www.usc.es.
+7

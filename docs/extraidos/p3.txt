@@ -1,0 +1,142 @@
+3. Pr´ acticas de scripts
+PRECAUCI´ON:Todos los ejercicios se someter´ an a pruebas automatizadas
+de detecci´ on de plagios, cruzando tanto los presentados este curso como los ante-
+riores. La detecci´ on de un plagio supondr´ a el suspenso autom´ atico en la materia
+y la comunicaci´ on de este hecho a la universidad.
+Entrega:
+1) Los ficheros de script deber´ an denominarse:ej1.sh,ej2.sh,ej3.pyy
+ej4.py, se empaquetar´ an en un.tar.gzsin subdirectorios, que se enviar´ a
+por la USC virtual.
+2) Adem´ as, se entregar´ an v´ ıdeos mostrando el funcionamiento de los scripts
+tal como se muestra en los v´ ıdeos de ejemplo. Los v´ ıdeos pueden hacerse con
+virtualbox en el men´ urecording, que en este caso los guarda en el directorio
+de la m´ aquina virtual.
+NOTA: La creaci´ on del tarball es parte de la pr´ actica, as´ ı que el env´ ıo de
+unrar,zip,7zo similar restar´ a puntos. OJO con los editores de texto
+pensados para documentos y no para programas, que insertan c´ odigos de
+formato y luego al ejecutar los scripts dan errores.
+Los scripts pueden programarse y ejecutarse en cualquier ordenador con
+Linux. El ficheropruebas.tar.gzcontiene ejemplos para hacer pruebas
+y comprobar los resultados. Puede utilizarse el comandodiffpara ver
+diferencias entre dos ficheros.
+En los scripts depython, la versi´ on que se usar´ a ser´ a la3.x, por lo que la
+primera l´ ınea del script ha de contener:#!/usr/bin/env python3
+3.1. Renombrar ficheros con sed (2 puntos)
+Disponemos de una serie de ficheros en el formatotituloXautor.epubdonde
+Xes un n´ umero de uno o mas d´ ıgitos. Elaborar un comando basado ensed
+para cambiar los nombres de los ficheros al formatoautor-titulo-X.epub. El
+comando tomar´ a la forma:
+ls *.epub | ./ej1.sh | bash
+Donde la sentencia sed (./ej1.sh) ha de realizar la siguiente sustituci´ on:
+tituloXautor.epub→mv tituloXautor.epub autor-titulo-X.epub
+Probar el comando conebooks.tar.gz(proporcionado en el material de la
+pr´ actica) y comprobar que el resultado de la ejecuci´ on esrenombrados.tar.gz.
+1
+3.2. Procesamiento de textos (2 puntos)
+Disponemos de dos discos con pel´ ıculas y queremos hacer un listado ordenado
+excluyendo algunos t´ ıtulos porque son muy malas. Para cada disco tenemos un
+listado en la forma (ficherosdisco1.txtydisco2.txt):
+permisos enlaces tamano fecha titulo_de_la_pelicula
+Ademas tenemos un ficheromalas.txtcon el formato:
+titulo_de_la_pelicula
+Queremos obtener un listado de tres campos en la forma:
+TITULO_DE_LA_PELICULA TAMANO DISCO1
+TITULO_DE_LA_PELICULA TAMANO DISCO2
+...
+Con las condiciones siguientes:
+1. El segundo campo es el tama˜ no del fichero y el tercer campo del listado nos
+dir´ a si la pel´ ıcula est´ a en DISCO1 o en DISCO2.
+2. Queremos excluir del listado las pel´ ıculas que aparecen en el ficheromalas.txt.
+3. Queremos ordenar el listado por t´ ıtulo.
+4. Todas las palabras estar´ an en may´ uscula.
+Requerimientos:
+Utilizar los comandos de procesamiento de textos que se necesiten, inclu-
+yendocat,sedyawksi se necesitan.
+Se pueden usar ficheros temporales para guardar resultados parciales (otra
+posibilidad ser´ ıa meterlos en variables).
+OJO: Este es el ´ unico ejercicio en el que se admiten ficheros temporales, en
+los dem´ as ejercicios se deber´ an utilizar variables para almacenar datos.
+Se pueden utilizar comandos separados (no es necesario unirlos por tu-
+ber´ ıas).
+AYUDA: Uno de los comandos de procesamiento de textos tiene la opci´ on
+de extraer de un fichero las l´ ıneas que no est´ an contenidas en otro. El
+comando requiere que las l´ ıneas est´ en el mismo orden, lo que se puede
+hacer ordenando previamente las l´ ıneas de los ficheros.
+Probar con los ficherospruebas/ej2/disco1.txt,pruebas/ej2/disco2.txt
+ypruebas/ej2/malas.txtcomprobar con el comandodiffque la salida coincide
+con el ficheropruebas/ej2/listado resultado.txt.
+2
+3.3. Balanceador de par´ entesis en python (2 puntos)
+Escribe un script enpythonque determine si una secuencia de par´ entesis es
+balanceada. Esto es, si a cada par´ entesis abierto le corresponde un par´ entesis
+cerrado y en este orden. Por ejemplo:
+$ cat fichero.txt $ ./ej3.py fichero.txt
+() () SI
+()() ()() SI
+(()()) (()()) SI
+)( )( NO
+)()( )()( NO
+())(() ())(() NO
+Requerimientos:
+Estructurar el programa con al menos una funci´ on.
+El script tendr´ a como argumento un fichero y para cada l´ ınea se mostrar´ a
+una salida en pantalla que constar´ a de la l´ ınea original y de la palabraSI
+oNOa continuaci´ on.
+Utilizarargparsepara gestionar el argumento (que ser´ a posicional).
+AYUDA: representar cada par´ entesis abierto por +1 y cada par´ entesis cerrado
+por−1. Comenzado por el principio de la cadena y acumulando los valores, la
+secuencia es balanceada si en ning´ un momento la suma parcial acumulada toma
+un valor negativo y al final la suma total es cero.
+3.4. Contrase˜ nas en python3 (4 puntos)
+Crear un generador/chequeador de contrase˜ nas enpython. Debe funcionar de
+dos modos:
+3.4.1. Chequeador de contrase˜ nas (1.5 puntos)
+Con la opci´ on-cnumchequea que lasnumcontrase˜ nas que se escriban a
+continuaci´ on (una por l´ ınea) cumplan los requisitos siguientes:
+Como m´ ınimo 8 caracteres.
+Mezcla de letras may´ usculas/min´ usculas, n´ umeros y s´ ımbolos (ver las cons-
+tantesstring.punctuationystring.printable). Para evitar problemas,
+no incluir comillas dobles ni simples ni espacios en las contrase˜ nas.
+Como m´ ınimo 4 letras, de las cuales como m´ aximo 2 pueden ser iguales (se
+consideran may´ usculas y min´ usculas letras diferentes)
+3
+Como m´ ınimo 1 letra may´ uscula, 1 letra min´ uscula, 1 n´ umero y 1 s´ ımbolo.
+Ejemplo:
+$ ./ej5.py -c 3
+Pataca
+Pataca NO
+Pataca2012
+Pataca2012 NO
+P&ate201
+P&ate201 SI
+En algunos casos puede ser necesario quitar el retorno al final de la cadena.
+3.4.2. Generador de contrase˜ nas aleatorias (1.5 puntos)
+Con la opci´ on-gnumgenerar´ anumcontrase˜ nas aleatorias que cumplan con
+los requisitos anteriores. Para el tama˜ no de las contrase˜ nas considerar un n´ umero
+aleatorio entre 8 y 12 caracteres. La forma m´ as inmediata para realizar esta
+parte es generar cadenas aleatorias y descartar las que no cumplan los requisitos.
+Ejemplo:
+$ ./ej5.py -g 2
+Ae%3rt5*
+P&ate201
+3.4.3. Requisitos del script (1 punto)
+Utilizar el m´ oduloargparsepara gestionar los par´ ametros de entrada.
+Si no se pasan par´ ametros, debe generar una contrase˜ na aleatoria
+Las opciones-gy-cson incompatibles, por lo que se usar´ a un grupo
+exclusivo deargparsepara detectarlo.
+Se incluir´ a la opci´ on-fficheropara escribir las contrase˜ nas enfichero
+en el caso del generador o leerlas deficheroen el caso del chequeador. En
+el caso del chequeador se leer´ a del fichero el n´ umero de contrase˜ nas que
+indique el par´ ametro-cy el resultado se imprimir´ a por pantalla.
+Utilizar funciones para estructurar el c´ odigo.
+El script debe estar debidamente comentado.
+M´ odulos ´ utiles:string,random.
+4
+Probar el script de la siguiente forma:
+Para probar el modo chequeador de contrase˜ nas, utilizar el fichero propor-
+cionadopruebas/ej5/contrasenas.txtque contiene 1000 contrase˜ nas, y
+el resultado debe coincidir conpruebas/ej5/contrasenas chequeadas.txt.
+Para probar el modo generador de contrase˜ nas, generar con el script 1000
+contrase˜ nas en fichero y ejecutar despu´ es el script en modo chequeador de
+contrase˜ nas con el fichero creado.
+5

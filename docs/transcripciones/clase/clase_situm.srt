@@ -1,0 +1,359 @@
+1
+00:00:00,000 --> 00:00:14,000
+El segundo no, pero también hay una forma de decirlo, para meter casi todo, y no queremos eso.
+
+2
+00:00:14,000 --> 00:00:19,000
+Entonces para el verdad eso, que puesto cero cero todo, así de verdad, acabamos.
+
+3
+00:00:19,000 --> 00:00:25,000
+Porque puesto cero cero también le haría problema, y eso es muy bien para nosotros.
+
+4
+00:00:25,000 --> 00:00:30,000
+Bueno entonces, poniendo eso, con el discofil ya sabemos a qué interfaz nos estamos refiriendo.
+
+5
+00:00:30,000 --> 00:00:38,000
+La parte del 0, 1, 0 y 1, digo, 1 y 2, va a salir 1 y 2, 7 y 2.
+
+6
+00:00:38,000 --> 00:00:46,000
+De 6, 4, 5 y 2, 7 y 6. Repetido de 5 veces.
+
+7
+00:00:47,000 --> 00:00:56,000
+¿Qué más? Bueno, la medida teníamos para el 21, si lo ponemos a la pasadela,
+
+8
+00:00:56,000 --> 00:01:01,000
+para poner un cuarto de edificio, para conectarnos desde el uso de portátil.
+
+9
+00:01:01,000 --> 00:01:05,000
+En este caso, para el 4 de paese.
+
+10
+00:01:05,000 --> 00:01:12,000
+Desde el portátil solo podemos conectarnos directamente a los que hemos conectado con el 4 de paese.
+
+11
+00:01:13,000 --> 00:01:18,000
+Para conectamos al 21, tendríamos que conectar a la primera pasadela,
+
+12
+00:01:18,000 --> 00:01:24,000
+y después a través de la vez, podemos ir en aquí.
+
+13
+00:01:24,000 --> 00:01:27,000
+Y salimos de los que hemos llevado.
+
+14
+00:01:27,000 --> 00:01:31,000
+Si lo ponemos muy bien, desde la pasadela podemos pasar aquí.
+
+15
+00:01:31,000 --> 00:01:34,000
+En un SSH.
+
+16
+00:01:34,000 --> 00:01:40,000
+Y luego nada, una vez que hayamos una vez montada el 5 a 2,
+
+17
+00:01:40,000 --> 00:01:43,000
+es como si ya tuviesen los cables echufados.
+
+18
+00:01:43,000 --> 00:01:52,000
+Ahora se lo tenés que configurar interfaces y rutas entre teniavos y interfaces.
+
+19
+00:01:52,000 --> 00:01:54,000
+El que tenes o punto com.
+
+20
+00:01:54,000 --> 00:01:56,000
+El que te cosme.
+
+21
+00:01:58,000 --> 00:02:00,000
+Usar el conflito para comprobar.
+
+22
+00:02:00,000 --> 00:02:03,000
+El robo y también para ver qué rutas hay.
+
+23
+00:02:05,000 --> 00:02:09,000
+Hay que formar un trozo de código para que tenga buen interface.
+
+24
+00:02:09,000 --> 00:02:14,000
+Tienes que mirar en la figura que hay pesques.
+
+25
+00:02:21,000 --> 00:02:23,000
+Por ejemplo, la pasadela.
+
+26
+00:02:25,000 --> 00:02:28,000
+El interfaz conectado con el 4 robo,
+
+27
+00:02:28,000 --> 00:02:30,000
+es de 5 HGT-D.
+
+28
+00:02:30,000 --> 00:02:33,000
+Por ejemplo, tenemos configuración dinámica,
+
+29
+00:02:33,000 --> 00:02:35,000
+y ahora lo que tenemos es la cuerda.
+
+30
+00:02:35,000 --> 00:02:37,000
+Que lo suba de fa.
+
+31
+00:02:37,000 --> 00:02:39,000
+Así que tendríamos que crear un pollo,
+
+32
+00:02:39,000 --> 00:02:41,000
+para ponerlo así, para que quede de mal.
+
+33
+00:02:41,000 --> 00:02:45,000
+Y el servidor también tenemos que crear
+
+34
+00:02:45,000 --> 00:02:48,000
+un trozo de código para apagar a un pelo,
+
+35
+00:02:48,000 --> 00:02:50,000
+para ponerlo bien.
+
+36
+00:02:50,000 --> 00:02:51,000
+Dibirte uno,
+
+37
+00:02:51,000 --> 00:02:53,000
+pues solo la tarjeta que tiene,
+
+38
+00:02:53,000 --> 00:02:55,000
+es lo último.
+
+39
+00:02:55,000 --> 00:02:57,000
+Es lo que va a hacer la tarjeta.
+
+40
+00:02:58,000 --> 00:03:01,000
+Y al final tenemos que tener todo tipo de colecciones,
+
+41
+00:03:01,000 --> 00:03:02,000
+de todas las máquinas,
+
+42
+00:03:02,000 --> 00:03:04,000
+y como interfaz.
+
+43
+00:03:07,000 --> 00:03:11,000
+Bueno, será el siguiente paso a paso,
+
+44
+00:03:13,000 --> 00:03:16,000
+que la corrupción tenga la máquina.
+
+45
+00:03:18,000 --> 00:03:20,000
+El primero, lo que es típico,
+
+46
+00:03:20,000 --> 00:03:21,000
+es centrarlo en la pasadela,
+
+47
+00:03:21,000 --> 00:03:23,000
+que es lo más fácil.
+
+48
+00:03:24,000 --> 00:03:26,000
+El último conjunto de la pasadela,
+
+49
+00:03:26,000 --> 00:03:28,000
+es el que va a ser el que va a cerrar.
+
+50
+00:03:29,000 --> 00:03:31,000
+No se pasa el servidor,
+
+51
+00:03:31,000 --> 00:03:33,000
+se puede cerrar los pequeños.
+
+52
+00:03:33,000 --> 00:03:35,000
+No se pasa los pequeños.
+
+53
+00:03:36,000 --> 00:03:40,000
+Bueno, y una vez que tenemos contado la vez,
+
+54
+00:03:40,000 --> 00:03:44,000
+la práctica 8, que ya es la última,
+
+55
+00:03:44,000 --> 00:03:47,000
+consiste en montar servicios.
+
+56
+00:03:48,000 --> 00:03:50,000
+De la cuarta máquina que tenemos,
+
+57
+00:03:50,000 --> 00:03:51,000
+una la llamamos servidor,
+
+58
+00:03:51,000 --> 00:03:53,000
+y otra, cliente uso.
+
+59
+00:03:53,000 --> 00:03:55,000
+Vuelvamos a instalar ahí,
+
+60
+00:03:55,000 --> 00:03:57,000
+un servidor, un cliente de Facebook,
+
+61
+00:03:57,000 --> 00:03:59,000
+un cliente de Facebook,
+
+62
+00:03:59,000 --> 00:04:01,000
+de la cuarta clase...
+
+63
+00:04:01,000 --> 00:04:03,000
+Vamos a instalar también
+
+64
+00:04:03,000 --> 00:04:05,000
+que el servidor, el 7.1,
+
+65
+00:04:05,000 --> 00:04:07,000
+un servicio de Samba,
+
+66
+00:04:07,000 --> 00:04:09,000
+y también un servicio de L'Edat.
+
+67
+00:04:11,000 --> 00:04:13,000
+El servicio de L'Edat está explicado
+
+68
+00:04:13,000 --> 00:04:15,000
+aquí clase, de momento.
+
+69
+00:04:16,000 --> 00:04:18,000
+Se성이 con clase que también hay video,
+
+70
+00:04:18,000 --> 00:04:20,000
+los apuntes,
+
+71
+00:04:21,000 --> 00:04:23,000
+donde ese es vuestro paso,
+
+72
+00:04:23,000 --> 00:04:26,000
+como sobrepictado.
+
+73
+00:04:27,000 --> 00:04:37,000
+Si tenéis aquí un vídeo que se explica, creo que me hayis sabido y yo le doy mucho más parte, paso a paso todo lo que hay que continuar.
+
+74
+00:04:37,000 --> 00:04:40,000
+No vamos a hacer mucho también el vídeo.
+
+75
+00:04:40,000 --> 00:04:45,000
+Creo que vamos a ver ese vídeo primero y seguiréis los pasos del vídeo.
+
+76
+00:04:49,000 --> 00:04:55,000
+Con esta serie de la última práctica, la fecha a mí te emplea esta cosa.
+
+77
+00:04:56,000 --> 00:05:00,000
+El calentador es antiguo para que podáis hacer todo lo que hay ahí.
+
+78
+00:05:01,000 --> 00:05:03,000
+Alguna partida.
+
+79
+00:05:05,000 --> 00:05:08,000
+Bueno, voy a repasar muy bien.
+
+80
+00:05:08,000 --> 00:05:11,000
+Pasamos a la cadena de recorrección.
+
+81
+00:05:11,000 --> 00:05:13,000
+Muy bien.
+
+82
+00:05:14,000 --> 00:05:16,000
+A partir de la partida.
+
+83
+00:05:29,000 --> 00:05:32,000
+Si tenéis que grabar los comandos, que es el más rápido.
+
+84
+00:05:32,000 --> 00:05:36,000
+Ya no se falta el punto aquí.
+
+85
+00:05:36,000 --> 00:05:40,000
+Si te clavas los comandos ya no te enseñamos el 5.5.
+
+86
+00:05:41,000 --> 00:05:43,000
+Si te hagas el 5, sí.
+
+87
+00:05:43,000 --> 00:05:47,000
+Si te hagas el final, para los comandos no te hagas el 5.
+
+88
+00:05:47,000 --> 00:05:51,000
+Si te hagas el 5, no te hagas el 10.
+
+89
+00:05:51,000 --> 00:05:54,000
+Si te hagas el 10, no te hagas el 10.
+
+90
+00:05:54,000 --> 00:05:58,000
+Ahora, si te hagas el 10, buscad el comando.

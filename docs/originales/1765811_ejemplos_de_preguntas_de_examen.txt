@@ -1,0 +1,189 @@
+NO SE PREGUNTARÁ EN EL EXAMEN
+=============================
+
+* Apartado 2.1 Línea de comando
+
+* Apartado 2.2 Scripts de administración
+
+* Capítulo 4 Servicios básicos de servidor a cliente
+
+* Los párrafos coloreados en azul
+
+
+
+EJEMPLOS DE PREGUNTAS QUE SE PUEDEN HACER EN EL EXAMEN
+======================================================
+
+- INSTALACIÓN, PAQUETES, AUTOMATIZACIÓN, BACKUPS
+
+
+* Indica el directorio donde se guardan los ejecutables esenciales para el superusuario.
+
+
+* ¿Qué directorio se usa para almacenar los archivos del registro del sistema (archivos de log)?
+
+ 
+* ¿Qué opción de dpkg muestra el paquete al que pertenece un fichero?
+
+
+* ¿Qué opción de apt-get se usa para sincronizar el índice de paquetes desde sus fuentes?
+
+
+* ¿Qué comando y opción elimina un paquete Debian, manteniendo sus ficheros de configuración?
+
+
+* ¿Dónde se instala normalmente el gestor de arranque de Linux?
+
+
+* ¿Cómo se denominan en un sistema LVM cada una de las particiones lógicas sobre las que se montan los sistemas de ficheros?
+
+
+* Indica que sistema de ficheros se utiliza por defecto en Linux
+
+
+* Dada la siguiente línea del crontab, si hoy es 1 de enero, indica la fecha y hora el que se ejecutará el script /home/pepe/full-backup. Indicalo en el formato dd/mm-hh:mm, por ejemplo, 01/01-11:23
+
+12 08 10 06 * /home/pepe/full-backup
+
+
+- EXPRESIONES REGULARES, AWK, PROCESAMIENTO DE TEXTOS, PYTHON
+
+
+* ¿Con qué concuerda la siguiente expresión regular: ^. ?
+
+
+* Quiero mover los ficheros *.foo del directorio actual a *-2012.bar (directorio con el nombre del fichero terminado en -2012.bar), pero el siguiente comando no funciona:
+
+ls *.foo | sed -r 's/(.*)\.foo/mv \1-2012.bar/' | bash
+
+¿Qué es lo que tengo mal?
+
+Seleccione una:
+a. En la expresión regular debería poner: s/(.*).foo/mv \1 \1-2012.bar/
+b. En la expresión regular debería poner: s/(*).foo/mv & \1-2012.bar/
+c. En la expresión regular debería poner: s/(.*)\.foo/mv & \1-2012.bar/
+d. Ninguna de las opciones restantes es válida.
+
+
+* Indica para cada comando su función principal: tac, tr, cut
+
+
+* Indica el comando que une líneas en base a un campo común.
+
+
+* Escribe un programa awk que imprima los campos primero y tercero de cada línea.
+
+
+* Escribe un ejemplo de lazo en python, respetando la sintaxis y el formato.
+
+
+- PROCESOS
+
+
+* Para cada señal de kill indica su acción correspondiente: SIGTERM, SIGHUP, SIGKILL, SIGSTOP, SIGINT, SIGCONT.
+
+
+* En la siguiente ejecución del comando uptime, ¿qué representa el valor 2.18?
+
+$ uptime
+ 20:25:03  up 25 days, 11:12, 13 users,  load average: 3.00, 2.07, 2.18
+
+ 
+* Después de ejecutar el siguente comando, ¿los procesos del usuario pepe van a tender a ejecutarse más despacio o más despacio?
+
+$ renice 10 -u pepe
+
+
+* ¿Qué comando detiene un proceso que está ejecutándose en primer plano?
+
+
+* Indica el comando que permite lanzar un proceso que ignore las señales SIGHUP
+
+
+* Indica el comando que permite ver las llamadas al sistema operativo que realiza un proceso en ejecución (indica sólo en comando, sin opciones).
+
+
+- FICHEROS
+
+
+* Indica el comando que nos permite determinar el tipo de un fichero, independientemente de su extensión.
+
+
+* El usuario juan pertenece al grupo empleados. ¿Qué permisos tiene juan sobre este directorio?
+
+drwx--x--- 120 pepe empleados 4096 Dec  9 20:14 /home/pepe/cosas
+
+
+* Dada la siguiente salida del comando ls, el usuario juan, del grupo empleados, ¿puede ver el contenido del fichero secret? ¿puede borrarlo?
+
+drwxrwx--- 3 pepe empleados 4096 Dec 20 11:52 .
+drwxr-x--- 124 root root 12288 Dec 20 11:10 ..
+-rw------- 2 pepe empleados 4096 Dec 20 11:52 secret
+
+
+*) Indica el código numérico del comando chmod que debes usar para obtener los siguientes permisos:
+
+rwSr-sr--
+
+
+* Explica las diferencias entre enlaces duros y enlaces blandos
+
+
+* ¿Qué permisos otorga el comando: chmod 123?
+
+
+* Dados los siguientes ficheros:
+
+$ ls -la
+total 8
+drwxr-xr-x 2 tomas tomas 4096 Dec 20 19:27 .
+drwxr-xr-x 110 tomas tomas 4096 Dec 20 19:26 ..
+-rw-rw-r-- 1 tomas tomas 0 Dec 20 19:27 f1
+-r---w---- 1 tomas tomas 0 Dec 20 19:27 f2
+-rw------- 1 tomas tomas 0 Dec 20 19:27 f3
+-rw-r--r-- 1 tomas tomas 0 Dec 20 19:27 f4
+
+¿cuál es la salida del siguiente comando, si lo ejecutamos dentro de este directorio? Indica sólo un número.
+
+find . -perm -420 | wc -l
+
+
+- DISCOS
+
+
+* En un sistema con LVM, la salida del comando df indica que el filesystem home, que está montado en el volumen lógico homelv, tiene un tamaño total de 20 GB. Si en el grupo de volúmenes GrupoVolumen, al que pertenece homelv, hay 100 GB libres, y ejecuto el siguiente comando:
+
+# lvextend -L40G /dev/GrupoVolumen/homelv
+
+¿cuál será el tamaño total del filesystem home, según el comando df?
+
+
+* Indica el fichero que contiene una lista de los filesystem que están montados en el sistema. Indica el nombre completo, incluído el path.
+
+
+- USUARIOS
+
+
+* ¿Para que sirve el comando chage?
+
+
+* Indica el comando que permite a un usuario cambiar entre grupos a los que pertenece (indica sólo el comando, sin opciones).
+
+
+- REDES
+
+
+* ¿Cuál de los siguientes ficheros se utiliza para almacenar las bases locales de hosts?
+
+Seleccione una:
+a. /etc/services
+b. /etc/dhcpd.conf
+c. /etc/nsswitch.conf
+d. /etc/hosts.conf
+e. /etc/protocols
+
+
+* Indica el comando completo que debes ejecutar para añadir en un sistema la ruta de salida por defecto a través del equipo con IP 192.168.10.20.
+
+
+* Indica el comando que nos permite manipular la caché ARP del sistema (indica sólo el comando, sin opciones)

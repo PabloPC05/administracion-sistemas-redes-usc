@@ -1,0 +1,293 @@
+[
+  {
+    "cmid": 1765809,
+    "module": "Ejemplos de plagios detectados",
+    "file": "1765809_ejemplos_plagios_detectados.pdf",
+    "bytes": 42470,
+    "media": "application/pdf",
+    "sha256": "8d3c38eebf45d5f3c5a4c763c5c31e0094a2a0c10ce457c0c751e823182fe26c",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210115/mod_resource/content/1/ejemplos_plagios_detectados.pdf"
+  },
+  {
+    "cmid": 1765810,
+    "module": "Apuntes de la materia",
+    "file": "1765810_Apuntes_de_Administracion_De_Sistemas_Y_Redes.pdf",
+    "bytes": 1836251,
+    "media": "application/pdf",
+    "sha256": "fc477d8297b79454abf4a002090cef0be9eb445e6122648701962b7f6b8cdf77",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210116/mod_resource/content/14/Apuntes_de_Administracion_De_Sistemas_Y_Redes.pdf"
+  },
+  {
+    "cmid": 1765811,
+    "module": "Ejemplos de preguntas de examen",
+    "file": "1765811_ejemplos_de_preguntas_de_examen.txt",
+    "bytes": 5583,
+    "media": "text/plain",
+    "sha256": "69217b51dbfc9094a06a8faa5a9991bf0104a4202f28ffe713fecc68265bd915",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210117/mod_resource/content/5/ejemplos_de_preguntas_de_examen.txt"
+  },
+  {
+    "cmid": 1765813,
+    "module": "practica1.pdf",
+    "file": "1765813_practica1.pdf",
+    "bytes": 551911,
+    "media": "application/pdf",
+    "sha256": "2ab8e4d9d2272a06862aadca16a25b2217152f412a4b76ad4eed8af63278f107",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210119/mod_resource/content/12/practica1.pdf"
+  },
+  {
+    "cmid": 1765814,
+    "file": "1765814_p1.1_instalar_cliente_efi.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765815,
+    "file": "1765815_p1.2_instalar_servidor_efi.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765816,
+    "file": "1765816_p1.9_backups.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765817,
+    "file": "1765817_entrega1.1_cliente_efi.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765818,
+    "file": "1765818_entrega1.2_servidor_efi.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765819,
+    "file": "1765819_entrega1.3_grub_efi.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765823,
+    "module": "practica2.pdf",
+    "file": "1765823_practica2.pdf",
+    "bytes": 237455,
+    "media": "application/pdf",
+    "sha256": "93c3e7106f42503ca65430d50a805f4d381e5bd82429ea514ca79cae237e98d9",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210129/mod_resource/content/6/practica2.pdf"
+  },
+  {
+    "cmid": 1765824,
+    "file": "1765824_p2.0_conexion_PC_MV.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765825,
+    "file": "1765825_entrega2.2_servidor.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765826,
+    "file": "1765826_entrega2.5_cliente.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765827,
+    "module": "xsnow-3.8.5-1.fc43.x86_64.rpm",
+    "file": "1765827_xsnow-3.8.5-1.fc43.x86_64.rpm",
+    "bytes": 507087,
+    "media": "application/octet-stream",
+    "sha256": "53c36b1c0c13e668aeea8d9bc19e793b5a9808e6427000bf38e613119c81d8f5",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210133/mod_resource/content/3/xsnow-3.8.5-1.fc43.x86_64.rpm"
+  },
+  {
+    "cmid": 1765828,
+    "module": "xsnow-3.8.5-2.fc43.aarch64.rpm",
+    "file": "1765828_xsnow-3.8.5-2.fc43.aarch64.rpm",
+    "bytes": 504946,
+    "media": "application/octet-stream",
+    "sha256": "05e57be68ec133e3a2c47979b45b3566ecb71929799c191ad74447b2aeb85e48",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210134/mod_resource/content/2/xsnow-3.8.5-2.fc43.aarch64.rpm"
+  },
+  {
+    "cmid": 1765831,
+    "module": "practica3.pdf",
+    "file": "1765831_practica3.pdf",
+    "bytes": 80775,
+    "media": "application/pdf",
+    "sha256": "89d5215e065ca7171d5d6450cdf1e2f158e88eb52372d27e0ed34d25834fdcd6",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210137/mod_resource/content/13/practica3.pdf"
+  },
+  {
+    "cmid": 1765832,
+    "module": "pruebas.tar.gz",
+    "file": "1765832_pruebas.tar.gz",
+    "bytes": 88822,
+    "media": "application/g-zip",
+    "sha256": "e8c29f85ea12e77a3b4966953028a5b2c1fe3aa1f4f48153b4f345fff9a5c0f8",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210138/mod_resource/content/7/pruebas.tar.gz"
+  },
+  {
+    "cmid": 1765833,
+    "file": "1765833_entrega3.1-sed_renombrar_ficheros.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765834,
+    "file": "1765834_entrega3.2-texto_discos_peliculas.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765835,
+    "file": "1765835_entrega3.3-python_balanceo_parentesis.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765836,
+    "file": "1765836_entrega3.4-python_contrasenas.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765838,
+    "module": "practica4.pdf",
+    "file": "1765838_practica4.pdf",
+    "bytes": 65128,
+    "media": "application/pdf",
+    "sha256": "b0fbb6db0a6fda02d9fd1a80600fff547f5a30e26229dadf5a090b4a5bbc0b76",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210144/mod_resource/content/4/practica4.pdf"
+  },
+  {
+    "cmid": 1765839,
+    "module": "programas.tgz",
+    "file": "1765839_programas.tgz",
+    "bytes": 579071,
+    "media": "application/g-zip",
+    "sha256": "26bbff356e5be02e30c9eac9626ca5d781e3278456b20d79ff25e8e40c757d7d",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210145/mod_resource/content/2/programas.tgz"
+  },
+  {
+    "cmid": 1765840,
+    "module": "programas_version_para_ARM.tgz",
+    "file": "1765840_programas_version_para_ARM.tgz",
+    "bytes": 888565,
+    "media": "application/g-zip",
+    "sha256": "b2fb1cea6b6bcc9aa30904f6573492ed56ba894bfd90842e237f29f51ad39e4c",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210146/mod_resource/content/1/programas_version_para_ARM.tgz"
+  },
+  {
+    "cmid": 1765841,
+    "file": "1765841_entrega4.4_auto.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765842,
+    "file": "1765842_entrega4.5_backup.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765844,
+    "module": "practica5.pdf",
+    "file": "1765844_practica5.pdf",
+    "bytes": 86287,
+    "media": "application/pdf",
+    "sha256": "dcb50e898d4beb39deebfb426ce5b17affe6eb7a5f24fe2add7b8c24a4c2526a",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210150/mod_resource/content/12/practica5.pdf"
+  },
+  {
+    "cmid": 1765845,
+    "module": "pruebas.tgz",
+    "file": "1765845_pruebas.tgz",
+    "bytes": 9753,
+    "media": "application/g-zip",
+    "sha256": "3a1d53c309d7eb5ced45f76f52f76a5ac56863e09f3d7f28b7f73aa70dc1c54a",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210151/mod_resource/content/6/pruebas.tgz"
+  },
+  {
+    "cmid": 1765846,
+    "file": "1765846_entrega5.5_lvm.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765848,
+    "module": "practica6.pdf",
+    "file": "1765848_practica6.pdf",
+    "bytes": 89234,
+    "media": "application/pdf",
+    "sha256": "b695b0138ad011f74f8b370953bbb756f11a3a90bef34c3c1496bd43e74bc009",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210154/mod_resource/content/6/practica6.pdf"
+  },
+  {
+    "cmid": 1765849,
+    "module": "files.tar.gz",
+    "file": "1765849_files.tar.gz",
+    "bytes": 2334,
+    "media": "application/g-zip",
+    "sha256": "a07bf8461fcb115cfcee22137e12cfe25417c4e1579c846db54f69044bf45f97",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210155/mod_resource/content/3/files.tar.gz"
+  },
+  {
+    "cmid": 1765850,
+    "file": "1765850_entrega6.1_otpw.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765851,
+    "file": "1765851_entrega6.2_quota.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765852,
+    "file": "1765852_entrega6.4_users.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765854,
+    "module": "practica7.pdf",
+    "file": "1765854_practica7.pdf",
+    "bytes": 105013,
+    "media": "application/pdf",
+    "sha256": "e41f5df54efd52b2a84f9cfbf1f79638c648925a15151ad0b9af227e57d041c7",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210160/mod_resource/content/8/practica7.pdf"
+  },
+  {
+    "cmid": 1765855,
+    "file": "1765855_entrega7.5-red.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765857,
+    "module": "practica8.pdf",
+    "file": "1765857_practica8.pdf",
+    "bytes": 86409,
+    "media": "application/pdf",
+    "sha256": "d735a8cfa06ba9c1312286b0fc2375f4cdb9a790e70e98bb2d183cec02fb8688",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210163/mod_resource/content/7/practica8.pdf"
+  },
+  {
+    "cmid": 1765858,
+    "module": "files_ldap.tgz",
+    "file": "1765858_files_ldap.tgz",
+    "bytes": 907,
+    "media": "application/g-zip",
+    "sha256": "4ecfb70ff2d334921cb30998aab8e5978e70e9ea501d9d9797c0874fd3e6b4c0",
+    "source_url": "https://cv.usc.es/pluginfile.php/3210164/mod_resource/content/1/files_ldap.tgz"
+  },
+  {
+    "cmid": 1765859,
+    "file": "1765859_p8.3_ldap.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765860,
+    "file": "1765860_entrega8.1-nfs.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765861,
+    "file": "1765861_entrega8.2-samba.mp4",
+    "cached": true
+  },
+  {
+    "cmid": 1765862,
+    "file": "1765862_entrega8.4-ldap.mp4",
+    "cached": true
+  }
+]

@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:14,000
+Voy a comprobar la práctica de usuarios. En primer lugar, voy a ver el propietario de la máquina con DNS domain name, correcto.
+
+2
+00:00:14,000 --> 00:00:20,000
+Voy a ejecutar los scripts, entonces me voy a poner como superusuario.
+
+3
+00:00:20,000 --> 00:00:27,000
+Mis scripts están en mi directorio, entonces me voy a él.
+
+4
+00:00:27,000 --> 00:00:36,000
+Como ya hice la práctica antes, voy a recuperar la configuración original con recupera.
+
+5
+00:00:36,000 --> 00:00:50,000
+Y ahora voy a lanzar los scripts, primero el de grupos y luego los de creación de usuario.
+
+6
+00:00:51,000 --> 00:01:01,000
+El que funciona bien. Voy a guardar los mensajes a un archivo para que me quede fácil de consultar.
+
+7
+00:01:01,000 --> 00:01:13,000
+Y ahora voy a... este script era que los creaba sin fallos de sintasis.
+
+8
+00:01:13,000 --> 00:01:18,000
+Y ahora vamos a ver el que tiene fallos, que usuario es 2.
+
+9
+00:01:18,000 --> 00:01:24,000
+Entonces me salen mensajes en que todos los casos ha habido un error.
+
+10
+00:01:25,000 --> 00:01:35,000
+Bueno, podemos ver la lista de usuarios creado. Aquí están guardados los mensajes.
+
+11
+00:01:35,000 --> 00:01:38,000
+Bueno, podemos ver en cualquier momento la clave.
+
+12
+00:01:38,000 --> 00:01:46,000
+Bueno, antes de ver los usuarios, vamos a ver primero la primera parte de la práctica, que era el de creación de grupos.
+
+13
+00:01:47,000 --> 00:01:54,000
+Entonces vamos a ver lo que ha hecho la creación de grupos, se dejó.
+
+14
+00:01:54,000 --> 00:02:04,000
+Bueno, veo que tengo todos los departamentos, aparte de otras cuentas.
+
+15
+00:02:04,000 --> 00:02:08,000
+Aquí tengo los directorios de los departamentos.
+
+16
+00:02:09,000 --> 00:02:15,000
+Voy a verlo con detalles, como el s-rl, recursivo y con detalles.
+
+17
+00:02:15,000 --> 00:02:17,000
+Y paso a paso con les.
+
+18
+00:02:21,000 --> 00:02:24,000
+Bueno, veo aquí los directorios de los departamentos.
+
+19
+00:02:24,000 --> 00:02:29,000
+El directorio de administración pertenece al grupo... bueno, pertenece a Ruth,
+
+20
+00:02:29,000 --> 00:02:32,000
+pero lo más importante pertenece al grupo de administración.
+
+21
+00:02:33,000 --> 00:02:40,000
+Y a los propietarios, a los que pertenecen al grupo de administrador, les dejan entrar.
+
+22
+00:02:40,000 --> 00:02:45,000
+No escribir, pero si leer y entrar.
+
+23
+00:02:49,000 --> 00:02:55,000
+Lo mismo pasa a comer comercial, pertenece al comercial y solo deja pasar a los de comercial.
+
+24
+00:02:56,000 --> 00:03:03,000
+Aquí tenemos el común, que, bueno, pertenece a Ruth y es de grupo Ruth,
+
+25
+00:03:03,000 --> 00:03:10,000
+pero permite entrar a cualquier usuario y también permite escribir ficheros a cualquiera,
+
+26
+00:03:10,000 --> 00:03:13,000
+porque tiene activado el t.
+
+27
+00:03:13,000 --> 00:03:18,000
+Más cosas.
+
+28
+00:03:24,000 --> 00:03:29,000
+Bien, pasamos a un directorio de los del departamento.
+
+29
+00:03:31,000 --> 00:03:37,000
+Por ejemplo, aquí tengo de administración, se han creado tres usuarios,
+
+30
+00:03:37,000 --> 00:03:42,000
+si habéis ejecutado bien el script de creación de usuarios.
+
+31
+00:03:43,000 --> 00:03:48,000
+Y, aparte, tengo el directorio Work, que pertenece a administración
+
+32
+00:03:48,000 --> 00:03:54,000
+y, por lo tanto, deja pasar a escribir a todos los usuarios de administración,
+
+33
+00:03:54,000 --> 00:03:59,000
+de los que no son de administración, pues no pueden entrar.
+
+34
+00:04:02,000 --> 00:04:06,000
+Luego, dentro de un usuario, por ejemplo, Juanito,
+
+35
+00:04:06,000 --> 00:04:12,000
+tengo un directorio común, que apunta al directorio Hong Común
+
+36
+00:04:12,000 --> 00:04:20,000
+y un directorio Work, que apunta al Hong administrador, administración Work.
+
+37
+00:04:23,000 --> 00:04:27,000
+Bueno, me queda ver el común jefes.
+
+38
+00:04:27,000 --> 00:04:34,000
+Vamos al común, aquí.
+
+39
+00:04:35,000 --> 00:04:39,000
+Dentro del común hay un directorio común jefes
+
+40
+00:04:40,000 --> 00:04:46,000
+que pertenece al grupo de jefes, o sea, solo se dejaría entrar a los jefes.
+
+41
+00:04:46,000 --> 00:04:53,000
+Y también es un directorio de compartición, tiene aquí una t, el script.
+
+42
+00:04:57,000 --> 00:05:02,000
+Bueno, el resto, nada, esto es lo más interesante.
+
+43
+00:05:02,000 --> 00:05:07,000
+Vamos a entrar como usuario.
+
+44
+00:05:07,000 --> 00:05:11,000
+Para ello he guardado, voy a mi directorio,
+
+45
+00:05:11,000 --> 00:05:16,000
+para he guardado la lista de usuarios y de claves en el archivulista TXT.
+
+46
+00:05:19,000 --> 00:05:22,000
+Aquí están todos.
+
+47
+00:05:22,000 --> 00:05:29,000
+Por ejemplo, voy a ir a Puri, tiene esta clave, la voy a marcar para copiar y pegar.
+
+48
+00:05:29,000 --> 00:05:40,000
+Bueno, voy a entrar como Puri, pero como estoy como Rude, no me va a pedir clave.
+
+49
+00:05:40,000 --> 00:05:44,000
+Ahora que estoy como usuario, sí que me la va a pedir.
+
+50
+00:05:44,000 --> 00:05:46,000
+Me está pidiendo la clave.
+
+51
+00:05:46,000 --> 00:05:53,000
+Entonces la voy a pegar y me dejó entrar.
+
+52
+00:05:53,000 --> 00:05:58,000
+Con CD voy a su directorio y a ver lo que hay aquí.
+
+53
+00:05:59,000 --> 00:06:03,000
+Bueno, tenemos los dos enlaces, el common y el common word.
+
+54
+00:06:03,000 --> 00:06:10,000
+Bueno, voy a ver si puedo escribir, por ejemplo, con el touch en esta cuenta.
+
+55
+00:06:14,000 --> 00:06:24,000
+Vale, voy a dejar un common, a ver si puede escribir.
+
+56
+00:06:30,000 --> 00:06:36,000
+Sí, y el sistema word.
+
+57
+00:06:43,000 --> 00:06:45,000
+Vale, puede escribir en todos.
+
+58
+00:06:45,000 --> 00:06:48,000
+Voy a ver si puedo entrar como un jefis.
+
+59
+00:06:48,000 --> 00:07:00,000
+Como no es un jefe, no puede entrar.
+
+60
+00:07:00,000 --> 00:07:06,000
+Y voy a ver si se puede entrar en otro departamento.
+
+61
+00:07:06,000 --> 00:07:11,000
+Bueno, este es mi departamento.
+
+62
+00:07:11,000 --> 00:07:16,000
+Entonces veamos otro.
+
+63
+00:07:16,000 --> 00:07:21,000
+Vemos que sólo puede entrar en el directorio del departamento correspondiente,
+
+64
+00:07:21,000 --> 00:07:27,000
+con lo cual la práctica está bien hecha.

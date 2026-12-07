@@ -1,0 +1,138 @@
+6. Pr´ acticas de gesti´ on de usuarios
+Entrega:1) Se deber´ a mostrar el funcionamiento de las pr´ acticas tal como se
+indica en los v´ ıdeos de ejemplo. 2) Adem´ as, se enviar´ an los scriptsgrupos.shy
+usuarios.pypor la USC virtual empaquetados en un ficherotar.gzsin subdirec-
+torios.
+6.1. Claves OTPW (1 pto)
+En la m´ aquina cliente crear un usuario y configurar el sistema y a este usuario
+para que pueda utilizar las claves de un solo uso en la conexiones por SSH.
+Entrega:Mostrar c´ omo el usuario entra en la m´ aquina virtual con la contrase˜ na
+de un solo uso.
+6.2. Cuotas (1 pto)
+En la m´ aquina cliente crear un usuario y configurar el sistema para fijar las
+cuotas de este usuario en la partici´ on/home.
+Asignarle al usuario una cuota de disco de 100 kB soft y 125 kB hard y una
+cuota de ficheros de 10 soft y 15 hard. Comprobar que los l´ ımites funcionan crean-
+do m´ as de 15 ficheros (ya hay ficheros ocultos de configuraci´ on de la cuenta) o
+con el comandodd if=/dev/zero of=ficherobs=bytescount=1para crear
+ficheros de un tama˜ no concreto.
+Entrega:Listar las cuotas del usuario y mostrar qu´ e ocurre cuando el usuario
+crea m´ as ficheros de los que tiene asisgnados en los l´ ımites d´ ebil y fuerte.
+6.3. Creaci´ on de grupos y directorios en bash (4 puntos)
+Realiza este y el siguiente ejercicio en la m´ aquina virtual cliente.
+NOTA: Realiza un backup de los archivos/etc/passwd,/etc/shadow,/etc/group
+y/etc/gshadowpara poder restaurar el sistema despu´ es de cada prueba, esto es,
+cp /etc/passwd /etc/passwd.ori
+cp /etc/shadow /etc/shadow.ori
+cp /etc/group /etc/group.ori
+cp /etc/gshadow /etc/gshadow.ori
+Los directorios creados se pueden borrar a mano.
+1
+Esquema de la empresa
+La empresa ACME acaba de instalar un servidor Linux y desea dotar de
+cuentas de usuario a sus jefes y empleados, que se organizan en 7 departamen-
+tos:gerencia,administracion,programacion,sistemas,comercial,rrhhy
+contabilidad. Escribir un script enbashque denominaremosgrupos.shque haga
+lo siguiente:
+1. Crear un grupo por departamento (mediante un lazo que recorra el conjunto
+de departamentos). Crear dos grupos adicionales: uno para losjefesy otro
+para losempleados.
+2. Crear un directorio/home/{departamento}/para cada departamento. Den-
+tro de estos directorios en la siguiente pr´ actica se crear´ an los directorios
+personales de los usuarios. Los usuarios solo podr´ an entrar en el directorio
+de su departamento y no en los otros. En el fichero proporcionado en la USC
+virtualarbol grupos.txtse pueden consultar los propietarios y permisos
+que tienen que tener los directorios.
+3. Dentro de cada directorio/home/{departamento}/coexistir´ a con los direc-
+torios personales de los usuarios otro directorio llamadoworkdonde todos
+los usuarios del departamento (y s´ olo los de ese departamento) podr´ an in-
+tercambiar informaci´ on (todos pueden crear y borrar archivos). Los usuarios
+de los otros departamentos no deben poder acceder (ni leer ni escribir) en
+ese directorio. Estos directorios (con los permisos adecuados) deben crearse
+en el script.
+4. Crear tambi´ en un directorio/home/comundonde todos los usuarios de cual-
+quier departamento pueden intercambiar informaci´ on. Cualquier usuario
+podr´ a crear ficheros en ese directorio, pero s´ olo el propietario (y el root)
+podr´ a borrar un fichero.
+Dentro de dicho directorio com´ un, existir´ a otro directoriocomunJefes, ex-
+clusivo para los jefes. En este directorio, s´ olo los jefes de cualquier depar-
+tamento pueden intercambiar informaci´ on.comunJefesno ser´ a accesible
+para ning´ un empleado no-jefe. Los ficheros creados en ese directorio s´ olo
+los podr´ an borrar el que los cre´ o y el root. Estos directorios (con los per-
+misos adecuados) deben crearse en el script.
+5. Puede comprobarse el ´ arbol del directorios resultante compar´ andolo con
+este fichero que puede descargarse:arbol grupos.txt
+6.Entrega: V´ ease el ´ ultimo apartado.
+2
+6.4. Creaci´ on de usuarios en python (4 puntos)
+Crear un script enpythonque denominaremosusuarios.pypara a˜ nadir usua-
+rios al sistema. Las caracter´ ısticas del script ser´ an las siguientes:
+1. El script deber´ a estar debidamente comentado.
+2. La versi´ on depythonser´ a la3.x, por lo que se ha de indicar en la primera
+l´ ınea del script:#!/usr/bin/env python3. Si python3 no est´ a instalado en
+nuestra maquina lo instalamos con:apt-get install python3.
+3. El script debe aceptar los siguientes par´ ametros en l´ ınea (usarargparse):
+-uusuario(par´ ametro obligatorio)
+-ddepartamento(par´ ametro obligatorio)
+-j/-e: indican si es jefe o empleado. No pueden usarse los dos simulta-
+neamente, por lo que deber´ a detectarse este caso mediante la creaci´ on
+de un grupo exclusivo enargparse. Si no se especifica ninguno, se
+considerar´ a un empleado.
+-pclave: usa la clave indicada, si este par´ ametro falta se crear´ a una
+contrase˜ na aleatoria.
+4. Si no se especifican los par´ ametros obligatorios (usuarioydepartamento)
+o se usan a la vez los dos par´ ametros exclusivos (empleadoyjefe) el script
+mostrar´ a un aviso y saldr´ a.
+5. Si el usuario ya existe en el sistema, el script indicar´ a este hecho y saldr´ a.
+Para comprobar si el usuario existe, enpythondisponemos del m´ odulopwd.
+Tambi´ en comprobar´ a que el nombre del departamento es correcto (para
+detectar un grupo tenemos el m´ odulogrp). Para evitar que estos m´ odulos
+muestren error de ejecuci´ on en pantalla, usad la construcci´ ontryyexcept.
+6. Para crear los usuarios utilizad el comandouseradddel sistema operativo
+llamado desdepythonusando el m´ odulosubprocess.
+Este comando requiere que la contrase˜ na se almacene cifrada (como un
+hash), el cual se puede generar enpythonusando el m´ odulopasslib,
+por lo que primero hay instalar esta librer´ ıa en la m´ aquina virtual con
+apt-get install python3-passlib. La llamada desde el script es de
+la forma
+from passlib.hash import md5_crypt
+clave_cifrada=md5_crypt.hash(clave_en_claro)
+3
+El directorio del usuario ser´ a/home/{departamento}/{usuario}. Pa-
+ra ello al comandouseraddhay que indicarle dos opciones, una pri-
+mera para que cree el directorio y otra segunda para que lo haga en el
+directorio especificado.
+A partir del departamento, asignar al usuario al grupo correspondiente.
+Dependiendo si el usuario es jefe o empleado, asignarlo al grupo se-
+cundario correspondiente.
+El campo GECOS debe contener el nombre del usuario y el departa-
+mento al que pertenece, esto es, “usuario,departamento”.
+Indicar el shell/bin/bash.
+7. La contrase˜ na debe tener una validez de 30 d´ ıas y empezar a avisar de la
+caducidad 10 d´ ıas antes.
+8. Dentro del directorio home del usuario crear enlaces simb´ olicos al directo-
+rioworkde su departamento y al directorio/home/comun. En el caso de
+tratarse de un jefe, crear adem´ as un enlace simb´ olico adicional al directorio
+/home/comun/comunJefes.
+9. Al finalizar el script, debe mostrar informaci´ on sobre el usuario creado:
+nombre de login y contrase˜ na (la sin cifrar). Comprobad que el usuario
+puede entrar en la cuenta con la clave generada y que puede crear archivos
+solo en los directorios que tiene asignados.
+10. Ejecutar el script proporcionadocrea usuarios1.sh. Comprobar la ejecu-
+ci´ on con el ficheroejecucion usuarios.txty que el ´ arbol de directorios
+es similar al indicado enarbol usuarios.txt. Se proporciona tambi´ en el
+scriptrecupera.shpara recuperar el estado original, borrando los usuarios
+y directorios creados.
+11.Entrega: Enviar por la USC virtual los scripts realizados y adem´ as mostrar
+en clase el correcto funcionamiento de los scripts de creaci´ on de grupos y
+usuarios en la m´ aquina cliente.
+Se ha de ejecutar./recupera.sh,./grupos.sh,./crea usuarios1.sh
+&>lista.txty./crea usuarios2.sh.
+Se ha de mostrar el dominio de la m´ aquina virtual (dnsdomainname), un
+listado recursivo en formato largo de los directorios creados (ls -Rl /home
+| less) y el contenido del fichero donde se han guardado los mensajes de
+creaci´ on de usuarios (less lista.txt).
+Por ´ ultimo, mostrar que se puede entrar con la clave indicada en uno de
+los usuarios y comprobar que este puede escribir en los directoriosworky
+comun, pero que no puede acceder a los directorios de otros departamentos.
+4

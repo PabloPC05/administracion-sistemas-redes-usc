@@ -1,0 +1,34 @@
+# Repositorio público. Se versiona todo lo de la asignatura salvo lo que sigue.
+
+# Máquinas virtuales: no caben en git (de 0,6 a 2,7 GB cada una).
+# Están en la Release «maquinas-virtuales» del repositorio (ver README.md).
+*.ova
+*.qcow2
+*.vdi
+*.vmdk
+*.iso
+*.utm/
+Snapshots/
+*.vbox-prev
+
+# Grabaciones de audio de clase: llevan la voz del profesor y de compañeros.
+# Sus transcripciones sí están, en docs/transcripciones/clase/.
+p7-redes/grabaciones-clase/
+
+# Registros locales de los scripts
+scripts/debug_trace.txt
+scripts/descarga_log.txt
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
+*.swp
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/

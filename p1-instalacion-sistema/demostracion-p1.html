@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 · Qué enseñar al profesor</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#203047;background:#f2f5f9;color-scheme:light}
+  body{max-width:940px;margin:auto;padding:30px 18px 60px;line-height:1.65}
+  h1{font-size:2.1rem;line-height:1.2;margin-bottom:12px}h2{margin-top:0;font-size:1.45rem}h3{font-size:1.1rem;margin-bottom:8px}
+  header{margin-bottom:25px}.muted,footer{color:#52647b}nav{display:flex;gap:10px;flex-wrap:wrap}
+  nav a{background:white;padding:8px 14px;border-radius:8px;text-decoration:none}a{color:#165c91}
+  section{background:white;border:1px solid #dce4ee;border-radius:14px;padding:24px;margin:22px 0;scroll-margin-top:15px}
+  .tag{font-size:.8rem;background:#e6f0fa;color:#165c91;border-radius:20px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+  .note{border-left:4px solid #c58a23;background:#fff7e7;padding:12px 16px;margin:18px 0}
+  .say{border-left:4px solid #23826c;background:#eef8f4;padding:12px 16px;margin:15px 0}
+  code{font-family:Consolas,monospace;color:#144f79;background:#edf3fa;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+  pre{background:#17283d;color:#f2f6ff;padding:16px;border-radius:9px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{font-size:.88rem;color:#52647b}.scroll{overflow-x:auto}
+  li{margin:8px 0}label{display:block;margin:9px 0;cursor:pointer}input{width:17px;height:17px;vertical-align:middle;margin-right:8px;accent-color:#23826c}
+  button{font:inherit;background:#165c91;color:white;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c58a23;outline-offset:3px}
+  footer{font-size:.88rem}details{margin-top:16px}summary{cursor:pointer;font-weight:650}
+  @media(max-width:560px){section{padding:16px}h1{font-size:1.7rem}th,td{padding:8px 5px}}
+  @media print{body{background:white;padding:0;font-size:10pt}nav,button{display:none}section{border-radius:0;break-before:auto}h2,h3{break-after:avoid}tr,.note,.say{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+  <p class="muted">ASR · Práctica 1 · Pablo Pardo Cotos</p>
+  <h1>Qué enseñar al profesor</h1>
+  <p>Guía para demostrar los tres ejercicios en directo. Basada en una nueva lectura del PDF original: entregas en las páginas 3, 7 y 9; requisitos de GRUB en la página 8.</p>
+  <nav aria-label="Apartados"><a href="#cliente">1.1 Cliente · 2 puntos</a><a href="#servidor">1.2 Servidor · 6 puntos</a><a href="#grub">1.3 GRUB · 2 puntos</a></nav>
+</header>
+<section>
+  <h2>Antes de empezar</h2>
+  <ul>
+    <li>Ten preparadas tus máquinas <strong>cliente1</strong> y <strong>servidor</strong>, y recuerda sus contraseñas.</li>
+    <li>Para demostrar el servidor, muéstralo <strong>desde el arranque</strong>: una sesión ya abierta no enseña las tres peticiones de clave.</li>
+    <li>Ejecuta los comandos <strong>uno a uno</strong> y deja que el profesor vea cada resultado.</li>
+    <li>El PDF exige copias de seguridad actualizadas. Conserva <code>cliente1-practica1-final.ova</code> y <code>servidor-practica1-final.ova</code>. Su existencia no demuestra por sí sola una restauración correcta.</li>
+  </ul>
+  <p class="muted">Esta guía indica qué comprobar; marcar una casilla es solo una ayuda durante tu ensayo. No certifica automáticamente el estado de las máquinas.</p>
+</section>
+<section id="cliente">
+  <span class="tag">1.1 · cliente1 · 2 puntos</span>
+  <h2>Mostrar el dominio y /home separado</h2>
+  <p><strong>Entrega expresa del PDF:</strong> mostrar la salida de <code>dnsdomainname</code> y <code>df -h</code> (página 3, paso 10).</p>
+  <ol>
+    <li>Arranca <strong>cliente1</strong> e inicia sesión en Debian con <code>pablo</code>.</li>
+    <li>Ejecuta los dos comandos siguientes, por separado.</li>
+  </ol>
+  <pre><code>dnsdomainname
+df -h</code></pre>
+  <div class="scroll"><table>
+    <thead><tr><th>Comando</th><th>Qué señalar</th><th>Qué demuestra</th></tr></thead>
+    <tbody>
+      <tr><td><code>dnsdomainname</code></td><td><code>pablo.pardo.cotos</code></td><td>La instalación lleva tu dominio personal.</td></tr>
+      <tr><td><code>df -h</code></td><td>Las filas montadas en <code>/</code> y <code>/home</code>, en dispositivos distintos.</td><td>Los archivos personales tienen una partición separada.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="say">Puedes decir: «Este es mi dominio. Aquí se ve que /home está separado del sistema raíz».</div>
+  <label><input type="checkbox">He mostrado el dominio correcto.</label>
+  <label><input type="checkbox">He señalado las filas de / y /home en df.</label>
+</section>
+<section id="servidor">
+  <span class="tag">1.2 · servidor · 6 puntos</span>
+  <h2>Mostrar tres claves, LVM, memoria y montajes</h2>
+  <p><strong>Entrega expresa del PDF:</strong> mostrar el arranque solicitando las tres claves y después seis comandos (página 7, paso 20).</p>
+  <h3>1. Arranque delante del profesor</h3>
+  <ol>
+    <li>Arranca el servidor. Si ya está iniciado, entra como administrador con <code>su -</code> y ejecuta <code>reboot</code>.</li>
+    <li>Muestra las <strong>tres solicitudes de contraseña de cifrado</strong> e introduce la correspondiente a cada volumen. Mira el nombre que aparece: no memorices un orden fijo.</li>
+    <li>Explica que corresponden a <strong>rootvol, homevol y varvol</strong>, con contraseñas distintas. Swap usa una clave aleatoria y no requiere una cuarta contraseña.</li>
+    <li>Cuando aparezca el login de Debian, inicia sesión como <code>pablo</code>.</li>
+  </ol>
+  <div class="note"><strong>No confundas las claves:</strong> las tres primeras desbloquean volúmenes. La contraseña de inicio de sesión en Debian y la de <code>su -</code> son comprobaciones diferentes.</div>
+  <h3>2. Comandos, uno a uno</h3>
+  <p>Ejecuta <code>su -</code> e introduce la contraseña de root. Después:</p>
+  <pre><code>dnsdomainname
+vgs
+lvs
+ls /dev/mapper
+free -h
+df -hT</code></pre>
+  <div class="scroll"><table>
+    <thead><tr><th>Comando</th><th>Qué debes señalar</th></tr></thead>
+    <tbody>
+      <tr><td><code>dnsdomainname</code></td><td><strong>pablo.pardo.cotos</strong>, igual que en el cliente.</td></tr>
+      <tr><td><code>vgs</code></td><td>Grupo <strong>pablo_pardo_cotos</strong>, <strong>#PV = 2</strong> y <strong>#LV = 6</strong>.</td></tr>
+      <tr><td><code>lvs</code></td><td>Los seis nombres: homevol, swapvol, rootvol, usrvol, varvol y tmpvol. Señala también sus tamaños.</td></tr>
+      <tr><td><code>ls /dev/mapper</code></td><td>Los seis LV y cuatro mapas <strong>_crypt</strong>: home, root, swap y var. La entrada <code>control</code> no es otro volumen.</td></tr>
+      <tr><td><code>free -h</code></td><td>RAM total y swap total: aproximadamente <strong>1,9 GiB de cada una</strong>. Es normal que la swap usada sea cero.</td></tr>
+      <tr><td><code>df -hT</code></td><td>Dispositivo, formato y punto de montaje según la tabla siguiente. <code>-T</code> añade el formato.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>3. Lo que debe cuadrar en lvs y df -hT</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Volumen</th><th>Tamaño del guion</th><th>Formato</th><th>Montaje / uso</th><th>Cifrado</th></tr></thead>
+    <tbody>
+      <tr><td>homevol</td><td>30 GB</td><td>btrfs</td><td>/home</td><td>Contraseña</td></tr>
+      <tr><td>swapvol</td><td>2 GB</td><td>swap</td><td>Intercambio</td><td>Clave aleatoria</td></tr>
+      <tr><td>rootvol</td><td>20 GB</td><td>ext4</td><td>/</td><td>Contraseña</td></tr>
+      <tr><td>usrvol</td><td>40 GB</td><td>ext4</td><td>/usr</td><td>No</td></tr>
+      <tr><td>varvol</td><td>40 GB</td><td>XFS</td><td>/var</td><td>Contraseña</td></tr>
+      <tr><td>tmpvol</td><td>Restante</td><td>ext3</td><td>/tmp</td><td>No</td></tr>
+      <tr><td>sda2</td><td>512 MB</td><td>ext4</td><td>/boot</td><td>No</td></tr>
+      <tr><td>sda1</td><td>512 MB</td><td>vfat / EFI</td><td>/boot/efi</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Es normal:</strong> 30 GB se muestran como unos 27,94 GiB; 20 GB como 18,62 GiB; 40 GB como 37,25 GiB. Swap no aparece en <code>df</code>: se comprueba con <code>free -h</code>. <code>VFree = 0</code> significa que el grupo está repartido entre los LV, no que los archivos hayan llenado el disco.</p>
+  <div class="say">Puedes decir: «He reunido dos volúmenes físicos en mi grupo y creado seis volúmenes lógicos. Cuatro tienen cifrado. Aquí se ven la memoria, la swap y los formatos y montajes exigidos».</div>
+  <label><input type="checkbox">He mostrado las tres peticiones de clave durante el arranque.</label>
+  <label><input type="checkbox">He mostrado los seis comandos y explicado sus datos principales.</label>
+  <label><input type="checkbox">Los formatos y montajes coinciden con la tabla.</label>
+</section>
+<section id="grub">
+  <span class="tag">1.3 · cliente1 · 2 puntos</span>
+  <h2>Mostrar los cuatro casos de GRUB</h2>
+  <p><strong>Entrega expresa del PDF:</strong> probar los casos del principio del apartado y mostrar <code>dnsdomainname</code> (páginas 8 y 9).</p>
+  <div class="note"><strong>Empieza cada prueba sin autenticarte en GRUB.</strong> Tras introducir credenciales correctas, GRUB puede conservar la autenticación durante ese arranque. Volver con Esc no garantiza cerrar esa sesión. Para una prueba inequívoca, realiza cada caso en un arranque nuevo.</div>
+  <p>Para volver al menú desde Debian: <code>su -</code>, después <code>reboot</code>. Haz clic dentro de la VM y pulsa Esc al inicio, después de la pantalla de VirtualBox. Si llegas al menú del firmware EFI, continúa el arranque: ese no es GRUB.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Prueba</th><th>Qué hacer</th><th>Resultado correcto</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A. Arranque normal</strong></td><td>Selecciona <strong>Debian GNU/Linux en el menú principal</strong> y pulsa Enter.</td><td>Arranca sin usuario ni contraseña de GRUB. El login posterior de Debian <strong>sí es normal</strong>.</td></tr>
+      <tr><td><strong>B. Opciones avanzadas</strong></td><td>En un arranque nuevo, selecciona <strong>Advanced options for Debian GNU/Linux</strong> y pulsa Enter.</td><td>Pide usuario y contraseña. Introduce <code>pablo</code> y la clave de GRUB; se abre el submenú con kernel normal y recovery.</td></tr>
+      <tr><td><strong>C. Edición</strong></td><td>En un arranque nuevo, selecciona una entrada y pulsa <strong>e</strong>.</td><td>Pide usuario y contraseña. Tras autenticarse aparecen las instrucciones de arranque. <strong>No modifiques nada</strong>; vuelve con Esc.</td></tr>
+      <tr><td><strong>D. Consola</strong></td><td>En un arranque nuevo, pulsa <strong>c</strong>.</td><td>Pide usuario y contraseña. Tras autenticarse aparece la consola de GRUB. <strong>No necesitas ejecutar órdenes</strong>; vuelve con Esc.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Entre pruebas, vuelve con Esc al menú principal, arranca Debian y reinicia ordenadamente desde allí. No es necesario entrar en recovery ni apagar la VM a la fuerza.</p>
+  <h3>Mostrar que la contraseña no está en texto claro</h3>
+  <p>El PDF exige almacenarla «cifrada». Para enseñar cómo cumples ese requisito, una comprobación adicional útil es mostrar, <strong>dentro de Debian y como root</strong>:</p>
+  <pre><code>cat /etc/grub.d/40_custom</code></pre>
+  <p>Señala la línea que empieza por:</p>
+  <pre><code>password_pbkdf2 pablo grub.pbkdf2.sha512.</code></pre>
+  <p>El archivo real continúa con el hash completo. <strong>No debes introducir ni mostrar tu contraseña en claro.</strong></p>
+  <div class="say">Puedes decir: «El usuario de GRUB es pablo. La contraseña está almacenada como un hash PBKDF2, generado con grub-mkpasswd-pbkdf2, no como texto claro».</div>
+  <h3>Mostrar también el dominio</h3>
+  <p>Una vez iniciado Debian en cliente1, ejecuta:</p>
+  <pre><code>dnsdomainname</code></pre>
+  <p>Debe mostrar <strong>pablo.pardo.cotos</strong>. El PDF lo pide también en este apartado.</p>
+  <label><input type="checkbox">A: arranque principal sin autenticación de GRUB.</label>
+  <label><input type="checkbox">B: opciones avanzadas con autenticación.</label>
+  <label><input type="checkbox">C: edición con e protegida.</label>
+  <label><input type="checkbox">D: consola con c protegida.</label>
+  <label><input type="checkbox">Usuario pablo y almacenamiento mediante hash comprobados.</label>
+  <label><input type="checkbox">He mostrado dnsdomainname en el cliente.</label>
+</section>
+<section>
+  <h2>La chuleta final</h2>
+  <p><strong>1.1 Cliente:</strong> dominio + <code>df -h</code>.</p>
+  <p><strong>1.2 Servidor:</strong> tres claves al arrancar + dominio + <code>vgs</code> + <code>lvs</code> + <code>ls /dev/mapper</code> + <code>free -h</code> + <code>df -hT</code>.</p>
+  <p><strong>1.3 Cliente:</strong> normal sin clave de GRUB; avanzadas, e y c con clave; usuario propio y hash; dominio.</p>
+  <button type="button" onclick="window.print()">Imprimir o guardar como PDF</button>
+</section>
+<footer>
+  Fuente: <a href="../docs/originales/1765813_practica1.pdf">PDF original de P1</a>, releído el 23 de septiembre de 2026.
+  Los apartados de entrega especifican la demostración; las explicaciones y el comando para mostrar el hash son ayudas para presentarla.
+  La entrega la realiza el alumno en clase.
+</footer>
+</body>
+</html>

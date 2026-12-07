@@ -1,0 +1,308 @@
+1. Pr´ acticas de instalaci´ on del sistema
+Entregas. Mostrar en clase el funcionamiento de las pr´ acticas tal como se indica
+en el ´ ultimo apartado de cada pr´ actica y en los v´ ıdeos de ejemplo.
+Muy importante: Cada alumno deber´ a poner sus datos en las m´ aquinas vir-
+tuales, por ejemplo, el nombre del dominio ser´ a nombre.apellido1.apellido2, el
+nombre del usuario nombre apellido1 apellido2 , la cuenta ser´ anombre y el nom-
+bre del LVM en el servidor ser´ anombre apellido1 apellido2.
+Muy importante: Una vez terminada la instalaci´ on, es imprescindible hacer
+una copia de seguridad de las m´ aquinas virtuales (por ejemplo, exportando las
+m´ aquinas convirtualbox, opci´ onExport to OCI ).
+Muy importante: Cada alumno debe utilizar siempre sus m´ aquinas virtuales,
+pues no se permite la copia o compartici´ on de m´ aquinas. Es por tanto muy im-
+portante tener siempre copia de seguridad de las m´ aquinas actualizada a medida
+que vayamos avanzando en las pr´ acticas, para poder recuperarlas en caso de fallo.
+V´ ease tambi´ en la secci´ on de resoluci´ on de problemas al final.
+1.1. Instalar un cliente (2 puntos)
+Objetivo: instalar un sistema GNU/Linux Debian simple, que utilizaremos
+como cliente en nuestra red. El sistema dispondr´ a de una memoria RAM de 2 GB
+y un disco de 50 GB. 1 Utilizaremos el particionado autom´ atico que proporciona
+el instalador. Pasos:
+1. La pr´ actica puede realizarse en cualquier S.O. que disponga de virtualbox.
+2. Buscar mediante el navegador una imagen ISO de instalaci´ on por red de
+Debian de arquitectura amd64 (se denomina as´ ı porque AMD propuso la
+arquitectura de 64 bits antes que Intel). Cualquier versi´ on de Debian pro-
+bablemente sirva, pero la siguiente ya ha sido testeada y no da problemas:
+Versi´ on debian-13.6.0 (debian-13.6.0-amd64-netinst.iso), deno-
+minada Trixie.
+Cualquier otra distribuci´ on de Linux podr´ ıa usarse tambi´ en, pero ha de
+tenerse en cuenta que la configuraci´ on podr´ ıa cambiar. Por ejemplo, la con-
+figuraci´ on de red en Ubuntu es completamente diferente a la de Debian.
+1El espacio requerido en el PC real ser´ a menor, pues las im´ agenes solo ocupan por el conte-
+nido que realmente tienen. Se estima que se requerir´ a en el PC un m´ aximo de 20 GB de espacio
+para todas las pr´ acticas, backups aparte. Si tenemos poca memoria en el PC, podemos asignar
+1 GB a la m´ aquina virtual (la cantidad de RAM se puede cambiar en cualquier momento en
+virtualbox con la m´ aquina apagada).
+1
+3. Iniciamos virtualbox y creamos una m´ aquina nueva con los siguientes datos:
+Nombre: cliente1, Tipo: Linux y Versi´ on:Debian 13 Trixie (64-bit). Que-
+remos una instalaci´ on atendida, por lo que marcar o desmarcar esta casilla
+seg´ un corresponda. La memoria RAM ser´ a de 2 GB y activaremos EFI.
+Crearemos un disco virtual de 50 GB. El resto de las opciones las dejamos
+por defecto.
+Una vez creada la m´ aquina, en el men´ u deConfiguraci´ onde la m´ aquina
+virtual y enAlmacenamiento a˜ nadimos en elControlador IDE una unidad
+de disco ´ optico con la imagen de CDROM que hemos descargado.
+Una vez hecha la configuraci´ on arrancamos la m´ aquina virtual:
+1. En la pantalla inicial de instalaci´ on, elegid el modo de Instalaci´ onInstall,
+esto es, no gr´ afico.
+2. Elegir como nombre de la m´ aquina cliente1 y como nombre de dominio
+usad vuestro nombre y apellidos, por ejemplo, tomas.fernandez.pena (todo
+en min´ usculas, sin acentos ni ˜ n).
+Importante: este nombre se utilizar´ a para comprobar que cada alumno
+realiza las pr´ acticas individualmente.
+3. Indicar como nombre completo del nuevo usuario vuestro nombre y apellidos
+(separados por espacios) y aceptar como identificador de la cuenta el nombre
+abreviado.
+4. Seleccionar Guiado - utilizar todo el disco en el m´ etodo de particio-
+namiento, y Separar la partici´ on /home.
+2
+5. Como repositorio de Debian, elegid uno cercano (tambi´ en valen los de Fran-
+cia y Alemania). Si estamos en un PC de la red de cable de la USC poner
+como proxyhttp://proxy2.usc.es:8080/. Si se usa un port´ atil o estamos
+fuera de la USC no hay que poner proxy.
+6. En el paso de Selecci´ on de programasdesmarcar Entorno de escritorio
+Debian y GNOME, pues tienen un tiempo de instalaci´ on alto y dejar s´ olo
+Utilidades est´ andar del sistema. Para moverse entre las opciones usad las
+flechas y el tabulador y para deseleccionar, la barra espaciadora.
+7. Importante, indicad que instale el cargador de arranque GRUB en/dev/sda.
+NOTA: Sin cargador de arranque la m´ aquina no podr´ a arrancar.
+8. Una vez arrancada la m´ aquina podemos entrar en ella con root o con el
+usuario creado. En este ´ ultimo caso pasamos a administrador consu -.
+9. Importante: para que la m´ aquina no se corrompa, antes de salir del pro-
+grama, apagar la m´ aquina conpoweroff o usar la opci´ on de Virtualbox de
+parada de la m´ aquina.
+10. Entrega: Mostrar la salida de los comandos dnsdomainname y df -h.
+1.2. Instalar un servidor (6 puntos)
+Objetivo: Instalar un sistema GNU/Linux Debian que utilizaremos como ser-
+vidor de red. El sistema dispondr´ a de 2 GB de RAM y dos discos, uno de 100
+GB y otro de 50 GB. Utilizaremos LVM para ver los dos discos como uno solo y
+cifraremos las particiones raiz, home, var y swap.
+1. Iniciamos virtualbox y creamos una m´ aquina nueva con los siguientes datos:
+Nombre: servidor, Tipo: Linux y Versi´ on:Debian 13 Trixie (64-bit) . La
+memoria ser´ a de 2 GB de RAM, activaremos EFI y crearemos un disco
+virtual de 100 GB. El resto de las opciones las dejamos por defecto.
+Una vez creada la m´ aquina, en el men´ u deConfiguraci´ onde la m´ aquina
+virtual y enAlmacenamiento a˜ nadimos en elcontrolador IDE una unidad
+de disco ´ optico con la imagen de CDROM que hemos descargado. En el
+Controlador SATA a˜ nadir una unidad de disco creando una imagen de 50
+GB.
+Una vez hecha la configuraci´ on arrancamos la m´ aquina virtual.
+2. En la pantalla inicial de instalaci´ on, elegid el modo de Instalaci´ onInstall,
+esto es, no gr´ afico.
+3. Elegir como nombre de la m´ aquinaservidor y como nombre de dominio el
+mismo que en el caso de cliente1 ( nombre.apellido1.apellido2).
+3
+4. Indicar como nombre completo del nuevo usuario vuestro nombre y apellidos
+(separados por espacios) y aceptar como identificador de la cuenta el nombre
+abreviado.
+5. Seleccionar Manual en el m´ etodo de particionamiento porque vamos a usar
+el siguiente esquema de particionamiento:
+Disco Tama˜ noEtiq. Cifrado Tipo Montaje
+sda 512 MB − − EFI -
+512 MB − − ext4 /boot
+30 GB homevol s´ ı (contrase˜ na) btfrs /home
+2 GB swapvol s´ ı (clave aleatoria) swap swap
+LVM 20 GB rootvol s´ ı (contrase˜ na) ext4 /
+(sda y sdb) 40 GB usrvol no ext4 /usr
+40 GB varvol s´ ı (contrase˜ na) XFS /var
+* tmpvol no ext3 /tmp
+* (espacio restante, aprox. 28 GB).
+6. Pinchando en los discos sda y sdb crear nuevas tablas de particiones vac´ ıas
+en el dispositivo.
+7. En el espacio libre del disco primero ( sda) crear una partici´ on de 512 MB
+y utilizarla como Partici´ on del sistema EFI.
+8. En el espacio libre grande del disco primero ( sda) crear una partici´ on pri-
+maria para boot de 512 MB de tipo ext4, punto de montaje /boot y con la
+marca de arranque activada.
+NOTA: Para evitar problemas en el arranque /boot se deja fuera de LVM.
+4
+9. Crear una partici´ on primaria en el resto del disco primero ( sda) y una
+partici´ on con el disco segundo completo (sdb), y usarlas como vol´ umenes
+f´ ısicos para LVM.
+10. Usar Configurar el Gestor de Vol´ umenes L´ ogicos (LVM)para crear un
+grupo de vol´ umenes como nombre vuestro nombre y apellidos, por ejemplo,
+tomas fernandez pena (todo en min´ usculas, sin acentos ni ˜ n) que englobe
+la tercera partici´ on del discosda y a la ´ unica partici´ on del discosdb.
+Importante: el nombre del grupo de vol´ umenes se utilizar´ a para comprobar
+que cada alumno realiza las pr´ acticas individualmente.
+11. Usar Configurar el Gestor de Vol´ umenes L´ ogicos (LVM)para crear (de
+uno en uno) los seis vol´ umenes l´ ogicos siguientes:
+Volumen l´ ogicoTama˜ no
+homevol 30 GB
+swapvol 2 GB
+rootvol 20 GB
+usrvol 40 GB
+varvol 40 GB
+tmpvol restante (aprox. 28 GB)
+12. Usar Configurar los vol´ umenes cifradospara cifrar los vol´ umenes l´ ogi-
+cos homevol, rootvol, swapvol y varvol.
+a) Seleccionarlos y emplearlos como volumen f´ ısico para cifrado.
+b) Para cada uno de ellos se nos presentar´ a un men´ u. Elegid el tipo de
+cifrado mostrado en la siguiente tabla y en borrar datos poner NO.
+5
+Volumen l´ ogicoTipo de cifrado Borrar datos
+homevol Contrase˜ na no
+rootvol Contrase˜ na no
+swapvol Clave aleatoria no
+varvol Contrase˜ na no
+NOTA: LaClave aleatoria solo es v´ alida paraswapvol pues una vez
+apagada la m´ aquina los datos ser´ an irrecuperables. En la pr´ actica se
+deber´ ıan borrar los datos, pero lleva bastante tiempo y lo peor, hace
+que las im´ agenes virtuales crezcan demasiado.
+NOTA: Cifrar un volumen l´ ogico incorrectamente probablemente nos
+obligar´ a a repetir la instalaci´ on desde el principio.
+c) A continuaci´ on se nos pedir´ an las tres claves.
+Muy importante : poner una contrase˜ na diferente para cada volu-
+men. As´ ı nos pidar´ a las tres claves en el arranque (si fuesen iguales
+solo pedir´ ıa una). Usar tres contrase˜ nas que pod´ ais recordar (pueden
+diferir en un solo car´ acter).
+Muy importante : se comprobar´ a que la m´ aquina al arrancar pide
+las tres contrase˜ nas.
+Muy importante: no pas´ eis al siguiente punto sin haber puesto las
+tres contrase˜ nas (las pregunta dos veces cada una).
+13. Para cada uno de los vol´ umenes cifrados nos salen cuatro l´ ıneas mientras
+que para los no cifrados salen dos l´ ıneas. Deber´ a seleccionarse la ´ ultima
+l´ ınea de cada volumen para realizar la siguiente operaci´ on.
+6
+Indicar para cada volumen l´ ogico elSistema de ficheros que utilizar´ a y el
+Punto de montaje (excepto para swap que no se monta).
+Volumen l´ ogicoSistema de ficheros Punto de montaje
+homevol btrfs /home
+rootvol ext4 /
+swapvol Intercambio −
+tmpvol ext3 /tmp
+usrvol ext4 /usr
+varvol XFS /var
+14. Comprobar que todas las particiones aparecen en la lista como montadas
+(/home/, /, /tmp, /usr y /var en la captura anterior). Finalizar el par-
+ticionado y escribir los cambios al disco (est´ a en la parte de abajo de la
+pantalla).
+15. Como repositorio de Debian, elegid uno cercano y en el caso de estar en
+la red de cable de USC poner el proxy http://proxy2.usc.es:8080/ (si
+us´ ais vuestro port´ atil no hace falta proxy).
+16. En el paso de Selecci´ on de programasdejar s´ oloUtilidades est´ andar
+del sistema (desmarcar el Entorno de escritorio y el Servidor de
+impresi´ on).
+17. Si pregunta, decir que queremos nstalar el gestor de arranque en /dev/sda
+y finalizar.
+18. Reiniciar.
+19. Al arrancar introducir las tres claves. Ignorar el mensaje:
+cryptsetup WARNING: nombre apellido1 apellido2/swapvol crypt: couldn de-
+termine device type, assuming default (plain) ,
+que se produce mientras la partici´ onswap intenta acceder a su configuraci´ on
+localizada en la partici´ on ra´ ız (/ ), que todav´ ıa no ha arrancado.
+En este caso, esperar a que termine de generar los mensajes para introducir
+las claves siguientes.
+20. Entrega: Mostrar el arranque de la m´ aquina virtual pidiendo las tres claves
+y una vez iniciada mostrar la salida de los comandos dnsdomainname, vgs,
+lvs, ls /dev/mapper, free -h y df -hT.
+7
+1.3. Configuraci´ on de GRUB (2 puntos)
+En el cliente, modificar la configuraci´ on de gestor de arranque GRUB para
+que nos pida una contrase˜ na si queremos editar las opciones de arranque o entrar
+en las las opciones avanzadas. Deber´ ıa:
+Permitir entrar sin contrase˜ na en la opci´ onDebian GNU/Linux
+Pedir usuario y contrase˜ na si seleccionamosOpciones avanzadas.
+Pedir usuario y contrase˜ na si usamos “e” para editar o “c” para acceder a
+l´ ınea de comandos.
+El nombre del usuario ser´ a el nombre del alumno.
+La contrase˜ na deber´ a almacenarse cifrada.
+Buscar en Internet informaci´ on sobre c´ omo se hacen estas modificaciones en
+GRUB, versi´ on 2. El esquema de los pasos es el siguiente:
+1. Si las modificaciones son incorrectas la m´ aquina podr´ ıa no arrancar, por lo
+que antes conviene hacer un backup (opci´ on de VirtualboxExport to OCI )
+o en su defecto crear un snapshot (instant´ anea).
+2. A˜ nadir un superusuario (nombre del alumno) en/etc/grub.d/40 custom.
+3. Generar una contrase˜ na cifrada con el comando grub-mkpasswd-pbkdf2.
+Para evitar teclear la clave, adjuntarla al fichero /etc/grub.d/40 custom
+mediante la redirecci´ on del comando con≫ (nos hace las mismas preguntas
+que sin redirecci´ on, aunque en este caso no se ven).
+8
+4. Modificar las dos menuentry en el fichero/etc/grub.d/10 linux para obli-
+gar en uno de los casos a introducir el usuario y la clave, y en el otro permitir
+el acceso sin restricci´ on.
+5. Actualizar GRUB.
+6. Entrega: Mostrar el arranque de la m´ aquina virtual probando los casos
+indicados al principio del apartado. Mostrar tambi´ en la salida del comando
+dnsdomainname.
+Resoluci´ on de problemas
+1. Pantalla en negro al arrancar. Si despu´ es de un crash, la m´ aquina virtual
+al arrancar se queda con una pantalla en negro, en primer lugar probar a
+apargarla con el men´ u de virtualbox y volver a arrancarla. Si sigue pasando
+lo mismo, ir al men´ u de grub a opciones avanzadas y luego al apartado de
+recovery, y finalmente teclear CNT-D o la contrase˜ na de root.
+2. Instalaci´ on sin red. En caso de que durante la instalaci´ on no funcione la
+red, podemos seguir la instalaci´ on sin red. Una vez que arranque la m´ aquina
+hay que hacer los ajustes:
+Incluir los servidores de la distribuci´ on (trixie) en/etc/apt/sources.list,
+deb http://ftp.fr.debian.org/debian/ trixie main
+deb-src http://ftp.fr.debian.org/debian/ trixie main
+Si es necesario el proxy, crear el fichero /etc/apt/apt.conf con:
+Acquire::http::Proxy "http://proxy2.usc.es:8080";
+3. Sin men´ u de arranque en el cliente. Puede ser debido a que durante
+la instalaci´ on del cliente elegimos no instalar GRUB. Para repararlo, volve-
+mos a incluir en virtualbox el CDROM de instalaci´ on y en el men´ u inicial de
+instalaci´ on vamos aRescue mode y seguimos hasta que aparezca Ejecutar
+un int´ erprete de orden en /dev/sda1. A continuaci´ on escribimos el si-
+guiente comando
+grub-install /dev/sda
+y salimos con exit ; exit ; reboot.
+En caso de que el error sea en el servidor, vease el punto 6.
+4. Error despu´ es de arrancar. Si al arrancar la m´ aquina virtual nos da el
+error (seguramente por hacer la instalaci´ on en modo gr´ afico):
+9
+Oh no! Something has gone wrong.
+Podemos pasar a una consola pulsando a la vez las teclas CNTL-derecho y
+F1. Podemos pasar a otra consola cambiando F1 por F2, F3, etc.
+5. Error del servicio de nombres . Normalmente las m´ aquinas virtuales
+usan el servidor integrado de virtualbox que se escribe en el fichero de con-
+figuraci´ on/etc/resolv.conf la l´ ıneanameserver IP del servidor DNS,
+donde la IP del servidor DNS puede ser alguna de las siguientes:
+Proveedor IP del nameserver
+Google 8.8.8.8, 8.8.4.4
+Virtualbox 10.0.2.3 (Linux), 212.231.6.7, 46.6.113.34 (Windows)
+USC 193.144.75.9, 193.144.75.11
+El servicio dhcp sobreescribe el servidor de nombres durante el arranque.
+Para evitar esto, incluimos en el fichero/etc/dhcp/dhclient.conf la l´ ınea:
+supersede domain-name-servers IP del servidor DNS ;
+6. Sin men´ u de arranque en el servidor. Para repararlo, volvemos a in-
+cluir en virtualbox el CDROM de instalaci´ on y en el men´ u inicial de insta-
+laci´ on vamos aRescue mode y seguimos hasta que aparezca Ejecutar un
+int´ erprete de orden en el entorno del instalador.
+A continuaci´ on escribimos los siguientes comandos, siendolvm1 el nombre
+de nuestro grupo de vol´ umenes yrootvol, varvol y usrvol las etiquetas de
+los vol´ umenes (podemos ver estos datos conls /dev/mapper).
+cryptsetup luksOpen /dev/mapper/lvm1-rootvol lvm1-rootvol_crypt
+cryptsetup luksOpen /dev/mapper/lvm1-varvol lvm1-varvol_crypt
+vgchange -a y
+mkdir /mnt/raiz
+mount /dev/mapper/lvm1-rootvol_crypt /mnt/raiz
+mount /dev/sda1 /mnt/raiz/boot
+mount /dev/mapper/lvm1-usrvol /mnt/raiz/usr
+mount /dev/mapper/lvm1-varvol_crypt /mnt/raiz/var
+mount -t proc none /mnt/raiz/proc
+mount -o bind /dev /mnt/raiz/dev
+mount -o bind /sys /mnt/raiz/sys
+10
+chroot /mnt/raiz
+bash
+grub-install /dev/sda
+Salimos con exit ; exit ; reboot.
+7. Error al editar GRUB . Si al modificar GRUB en el cliente cometemos
+un error y la m´ aquina no arranca, podemos hacer lo siguiente. Volvemos
+a incluir en virtualbox el CDROM de instalaci´ on y en el men´ u inicial de
+instalaci´ on vamos aRescue mode y seguimos hasta que aparezca Ejecutar
+un int´ erprete de orden en /dev/sda1.
+A continuaci´ on escribimosbash y reparamos la configuraci´ on de GRUB. Por
+´ ultimo, escribimos el comandoupdate-grub y reiniciamos (exit ; exit ;
+reboot).
+8. Incompatibilidad con Docker. Despu´ es de instalar Docker es posible que
+ya no se pueda ejecutar Virtualbox porque Docker activa Hyper-V durante
+su instalaci´ on (y sin pedir permiso). Para que virtualbox se pueda ejecutar
+de nuevo hay que desmarcar Hyper-V en Control Panel → Programs→
+Programs and Features → Turn Windows features on or off . Despu´ es se
+reinicia el ordenador y virtualbox volver´ a a funcionar.
+Otra posible soluci´ on es teclear desde el s´ ımbolo del sistema como adminis-
+trador el comando: bcdedit /set hypervisorlaunchtype off.
+11
