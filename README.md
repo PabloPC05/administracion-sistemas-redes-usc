@@ -230,6 +230,7 @@ Están en la [Release `maquinas-virtuales`](https://github.com/PabloPC05/adminis
 - Usuario `pablo`: contraseña `pablo-12345`. Usuario `root`: `root-qwerty`. Son contraseñas de prácticas que no se usan en ningún otro sitio.
 - Usuarios de LDAP (P8): la contraseña es el propio nombre (`pepe`/`pepe`), como en los ficheros del profesor. Los usuarios que crea `usuarios.py` en la P6 tienen claves aleatorias, apuntadas en `lista.txt`, en el `/home/pablo` local de `cliente1`. Ojo: desde la P8 `cliente1` monta como `/home` el del servidor por NFS y su partición `/home` local ya no se monta (su línea de `/etc/fstab` está comentada).
 - `servidor-antiguo` cifra `/`, `/home`, `/var` y `/tmp` con LUKS y, desde la P5, solo pide la clave de `/` al arrancar. Las máquinas de la P1 piden tres claves distintas, como exigía el guion.
+- **Los cuatro servidores cifrados (`servidor-base`, `servidor-practica1-final`, `servidor-antiguo` y `servidor-2`) no se pueden arrancar**: no conservo sus claves LUKS. Quedan como registro de las P1, P2 y P5. El resto de máquinas, incluido el `servidor` de la P7 y la P8, no tiene cifrado.
 
 ## Material del Campus: `docs/`
 
